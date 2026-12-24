@@ -12,7 +12,7 @@ vi.mock('./gsap', () => ({
 }));
 
 import { gsap, ScrollTrigger } from './gsap';
-import { revealBatch, revealGroup } from './reveal';
+import { revealBatch, revealGroup, scrubFocus } from './reveal';
 
 describe('reveal helpers', () => {
   it('revealBatch skips empty lists', () => {
@@ -61,5 +61,40 @@ describe('reveal helpers', () => {
       clearProps: 'opacity,transform',
       scrollTrigger: { trigger: container, start: 'top 75%', once: true },
     });
+  });
+
+  it('scrubFocus skips null and empty targets', () => {
+    vi.clearAllMocks();
+    scrubFocus(null);
+    scrubFocus([]);
+    expect(gsap.fromTo).not.toHaveBeenCalled();
+  });
+
+  it('scrubFocus animates opacity, scale, y, and blur with reversible scroll scrub', () => {
+    vi.clearAllMocks();
+    const el = document.createElement('div');
+    scrubFocus(el, { blur: 6, scale: 0.9, y: 24, opacity: 0.2, start: 'top 90%', end: 'top 50%', scrub: 0.4 });
+
+    expect(gsap.fromTo).toHaveBeenCalledTimes(1);
+    const [, fromVars, toVars] = vi.mocked(gsap.fromTo).mock.calls[0];
+    expect(fromVars).toMatchObject({ opacity: 0.2, scale: 0.9, y: 24, filter: 'blur(6px)' });
+    expect(toVars).toMatchObject({
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      filter: 'blur(0px)',
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 50%', scrub: 0.4 },
+    });
+  });
+
+  it('scrubFocus omits filter completely when blur is 0 (safe for preserve-3d)', () => {
+    vi.clearAllMocks();
+    const el = document.createElement('div');
+    scrubFocus(el, { blur: 0, scale: 0.9 });
+
+    const [, fromVars, toVars] = vi.mocked(gsap.fromTo).mock.calls[0];
+    expect(fromVars).not.toHaveProperty('filter');
+    expect(toVars).not.toHaveProperty('filter');
   });
 });

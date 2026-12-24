@@ -1,4 +1,3 @@
-import { motion } from '../../../config/motion';
 import { gsap, ScrollTrigger } from '../../../lib/gsap';
 
 // The rail fills down to this line of the viewport; a step lights up as its top crosses it.
@@ -26,13 +25,14 @@ export function progressProcess(process: HTMLElement): () => void {
   steps.forEach((step) => {
     gsap.fromTo(
       step,
-      { opacity: 0, x: -stepShift },
+      { opacity: 0.25, x: -stepShift, scale: 0.96, filter: 'blur(4px)' },
       {
         opacity: 1,
         x: 0,
-        duration: motion.duration.base,
-        ease: motion.ease.out.gsap,
-        scrollTrigger: { trigger: step, start: motion.scrollStart.reveal, once: true },
+        scale: 1,
+        filter: 'blur(0px)',
+        ease: 'none',
+        scrollTrigger: { trigger: step, start: 'top 92%', end: 'top 62%', scrub: 0.35 },
       },
     );
 

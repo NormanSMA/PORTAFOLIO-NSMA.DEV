@@ -88,14 +88,15 @@ describe('Approach', () => {
     expect(hidden).toEqual([]);
   });
 
-  it('oculta los elementos de cada grupo hasta que llegue el scroll en escritorio', () => {
+  it('prepara los elementos con desenfoque y opacidad animada para el scrub en escritorio', () => {
     media.matching = [motion.media.noReducedMotion, motion.media.desktop];
     const { container } = renderApproach();
 
     const items = [...container.querySelectorAll<HTMLElement>('[data-reveal]')];
     // Uno del encabezado (el subtítulo usa ScrollRevealText), tres servicios y cuatro pasos.
     expect(items).toHaveLength(1 + 3 + 4);
-    expect(items.every((element) => element.style.opacity === '0')).toBe(true);
+    expect(items.every((element) => element.style.opacity !== '')).toBe(true);
+    expect(items.every((element) => element.style.filter.includes('blur('))).toBe(true);
   });
 
   it('en escritorio no aplica la pila ni la linea de progreso', () => {
@@ -108,15 +109,15 @@ describe('Approach', () => {
     expect(fill?.style.transform).toBe('');
   });
 
-  it('en movil solo revela el encabezado y anima la pila y la linea del proceso', () => {
+  it('en movil prepara el encabezado y los pasos con scrub, y anima la pila y la linea del proceso', () => {
     media.matching = [motion.media.noReducedMotion, motion.media.mobile];
     const { container } = renderApproach();
 
-    const hidden = [...container.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
-      (element) => element.style.opacity === '0',
+    const scrubbed = [...container.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+      (element) => element.style.opacity !== '' && element.style.filter.includes('blur('),
     );
-    // Uno del encabezado (el subtítulo usa ScrollRevealText) y cuatro pasos que entran con scroll; las tarjetas se apilan sin ocultarse.
-    expect(hidden).toHaveLength(1 + 4);
+    // Uno del encabezado y cuatro pasos con scrub; las tarjetas se apilan sin desenfocarse.
+    expect(scrubbed).toHaveLength(1 + 4);
 
     const dims = [...container.querySelectorAll<HTMLElement>('[data-stack-dim]')];
     expect(dims.map((dim) => dim.style.opacity)).toEqual(['0', '0', '']);

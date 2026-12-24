@@ -62,12 +62,15 @@ function HeroTitle() {
 
 export function Hero() {
   const { t } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
   // The availability line and the button follow the name, one after the other. The role lines are the largest
   // block that is not split into letters, so they are the LCP element: they stay out of the reveal and paint with the page.
-  useMotion(contentRef, ({ noReducedMotion }) => {
+  useMotion(sectionRef, ({ noReducedMotion }) => {
     if (!noReducedMotion) return;
+    const section = sectionRef.current;
+    const stage = section?.querySelector<HTMLElement>('[data-hero-stage]');
     (Object.keys(REVEAL) as (keyof typeof REVEAL)[]).forEach((key) => {
       gsap.fromTo(
         `[data-hero-reveal="${key}"]`,
@@ -81,6 +84,15 @@ export function Hero() {
         },
       );
     });
+    if (section && stage) {
+      gsap.to(stage, {
+        scale: 0.95,
+        y: -24,
+        opacity: 0.3,
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.4 },
+      });
+    }
   });
 
   const handleProjectsClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -91,12 +103,16 @@ export function Hero() {
   return (
     // The text column is 30rem; from lg the design canvas takes the rest of the row, and below lg it sits under the text.
     <section
+      ref={sectionRef}
       id="home"
       aria-labelledby="home-heading"
       className="relative isolate flex min-h-svh items-center overflow-hidden bg-ink pb-16 pt-24 lg:py-20"
     >
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-16">
+        <div
+          data-hero-stage
+          className="grid items-center gap-12 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-16"
+        >
           <div ref={contentRef} className="max-w-[30rem]">
             <HeroTitle />
             <p className="mt-6">

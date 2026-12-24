@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { typography } from '../../config/typography';
 import { useLanguage, useMotion } from '../../hooks';
 import { gsap } from '../../lib/gsap';
-import { revealGroup } from '../../lib/reveal';
+import { scrubFocus } from '../../lib/reveal';
 import { cn } from '../../utils/helpers';
 import { Container } from '../atoms/Container';
 import { ScrollRevealText } from '../atoms/ScrollRevealText';
@@ -17,8 +17,8 @@ export function Approach() {
   const { t, language } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Below lg the two blocks move on their own (pile of cards, progress rail) and only the heading
-  // reveals; from lg up each group reveals once. With reduced motion nothing is hidden, so nothing runs.
+  // Heading scrubs on every viewport. On desktop cards and process steps scrub in with zoom/blur focus;
+  // below lg the cards keep their sticky pile and the process strip runs its scrubbed progress rail.
   // The language is a dependency because the copy changes the card heights the pile measures.
   useMotion(
     sectionRef,
@@ -26,13 +26,42 @@ export function Approach() {
       const section = sectionRef.current;
       if (!noReducedMotion || !section) return;
 
-      gsap.utils.toArray<HTMLElement>('[data-reveal-group]', section).forEach((group) => {
-        if (!mobile || group.dataset.revealGroup === 'all') revealGroup(group);
-      });
-      if (!mobile) return;
-
+      const heading = section.querySelector<HTMLElement>('#approach-heading');
       const list = section.querySelector<HTMLElement>('[data-stack]');
       const process = section.querySelector<HTMLElement>('[data-process]');
+
+      scrubFocus(heading, { blur: 6, scale: 0.94, y: 22, opacity: 0.2, start: 'top 92%', end: 'top 62%' });
+
+      if (!mobile) {
+        const serviceCards = list ? gsap.utils.toArray<HTMLElement>('[data-stack-item]', list) : [];
+        const processSteps = process ? gsap.utils.toArray<HTMLElement>('[data-process-step]', process) : [];
+        if (list) {
+          scrubFocus(serviceCards, {
+            trigger: list,
+            blur: 5,
+            scale: 0.91,
+            y: 32,
+            opacity: 0.2,
+            stagger: 0.14,
+            start: 'top 90%',
+            end: 'top 50%',
+          });
+        }
+        if (process) {
+          scrubFocus(processSteps, {
+            trigger: process,
+            blur: 4,
+            scale: 0.94,
+            y: 24,
+            opacity: 0.2,
+            stagger: 0.14,
+            start: 'top 92%',
+            end: 'top 54%',
+          });
+        }
+        return;
+      }
+
       const cleanupStack = list ? stackServices(list) : undefined;
       const cleanupProcess = process ? progressProcess(process) : undefined;
       return () => {
@@ -50,7 +79,11 @@ export function Approach() {
           <h2 id="approach-heading" data-reveal className={cn(typography.h2, 'text-fg')}>
             {t('services.heading')}
           </h2>
-          <ScrollRevealText text={t('services.subtitle')} className={cn(typography.bodyLarge, 'mt-4 text-fg')} />
+          <ScrollRevealText
+            text={t('services.subtitle')}
+            dimOpacity={0.18}
+            className={cn(typography.bodyLarge, 'mt-4 text-fg')}
+          />
         </div>
 
         <div className="mt-12">

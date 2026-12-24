@@ -1,30 +1,28 @@
 import { useRef } from 'react';
 import { useLanguage, useMotion } from '../../hooks';
 import { Container } from '../atoms';
-import { motion } from '../../config/motion';
 import { typography } from '../../config/typography';
 import { gsap } from '../../lib/gsap';
-import { revealBatch } from '../../lib/reveal';
+import { scrubFocus } from '../../lib/reveal';
 import { cn } from '../../utils/helpers';
 import { SideBlocks } from './experience/SideBlocks';
 import { TechStack } from './stack/TechStack';
-
-const CARD_SCALE_FROM = 0.96;
 
 export function Experience() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
 
   // Reduced motion returns before touching anything, so the content is never hidden.
-  // Each card has its own trigger: on a phone the cards are far apart, and the batch staggers the ones that enter together.
   useMotion(sectionRef, ({ noReducedMotion }) => {
     const section = sectionRef.current;
     if (!noReducedMotion || !section) return;
 
-    const items = gsap.utils.toArray<HTMLElement>('[data-reveal]', section);
-    revealBatch(items, {
-      scale: (_index: number, item: HTMLElement) => (item.dataset.reveal === 'card' ? CARD_SCALE_FROM : 1),
-      stagger: motion.stagger.loose,
+    const heading = section.querySelector<HTMLElement>('#experience-heading');
+    const cards = gsap.utils.toArray<HTMLElement>('[data-reveal="card"]', section);
+
+    scrubFocus(heading, { blur: 6, scale: 0.94, y: 22, opacity: 0.2, start: 'top 92%', end: 'top 62%' });
+    cards.forEach((card) => {
+      scrubFocus(card, { blur: 5, scale: 0.92, y: 28, opacity: 0.22, start: 'top 92%', end: 'top 56%' });
     });
   });
 
