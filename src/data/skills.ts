@@ -15,7 +15,7 @@ export interface SkillGroup {
   skills: Skill[];
 }
 
-// Source: CV maestro (2026-09).
+// Source: CV maestro (2026-11).
 export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
@@ -43,6 +43,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: 'Node.js', tech: 'nodejs' },
       { name: 'Laravel', tech: 'laravel' },
+      { name: 'Prisma', tech: 'prisma' },
     ],
   },
   {
@@ -51,6 +52,8 @@ export const skillGroups: SkillGroup[] = [
       { name: 'PostgreSQL', tech: 'postgresql' },
       { name: 'MySQL', tech: 'mysql' },
       { name: 'SQL Server', tech: 'sqlserver' },
+      { name: 'Supabase', tech: 'supabase' },
+      { name: 'Metabase', tech: 'metabase' },
     ],
   },
   {
@@ -64,6 +67,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'tools',
     skills: [
+      { name: 'UiPath', detail: 'RPA', tech: 'uipath' },
       { name: 'Git', tech: 'git' },
       { name: 'GitHub', tech: 'github' },
       { name: 'WordPress', tech: 'wordpress' },

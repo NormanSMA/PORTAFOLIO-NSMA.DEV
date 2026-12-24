@@ -1,15 +1,14 @@
 import type Lenis from 'lenis';
-import { motion } from '../config/motion';
+import { motion, REDUCED_MOTION_QUERY } from '../config/motion';
 import { gsap, ScrollTrigger } from './gsap';
 
 // Inertial scrolling is for mouse and trackpad users who allow motion; touch keeps native scrolling.
 const smoothScrollQuery = `${motion.media.noReducedMotion} and ${motion.media.finePointer}`;
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 
 let activeLenis: Lenis | null = null;
 
 // matchMedia tears Lenis down and rebuilds it if the user changes either preference mid-session.
-// Lenis is fetched only when it will run, so touch screens never download it.
+// Lenis and its CSS are fetched only when it will run, so touch screens never download them.
 export function startSmoothScroll(): () => void {
   const mm = gsap.matchMedia();
 
@@ -17,7 +16,7 @@ export function startSmoothScroll(): () => void {
     let stopped = false;
     let stop = () => {};
 
-    import('lenis').then(({ default: LenisClass }) => {
+    Promise.all([import('lenis'), import('lenis/dist/lenis.css')]).then(([{ default: LenisClass }]) => {
       if (stopped) return;
       const lenis = new LenisClass({ autoRaf: false });
       const advance = (seconds: number) => lenis.raf(seconds * 1000);
@@ -54,6 +53,6 @@ export function scrollToSection(id: string): void {
     return;
   }
 
-  const prefersReducedMotion = window.matchMedia(reducedMotionQuery).matches;
+  const prefersReducedMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches;
   section.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 }

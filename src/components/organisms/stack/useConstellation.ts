@@ -1,11 +1,12 @@
 import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { REDUCED_MOTION_QUERY } from '../../../config/motion';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
+import { observeVisibility } from '../../../lib/visibility';
 import { createConstellationEngine, type EngineOptions } from './constellationEngine';
 import { createConstellationRenderer, type ConstellationParts } from './constellationDom';
 import type { ConstellationGraph } from './constellationGraph';
 import { computeLayout, type ConstellationLayout } from './constellationMath';
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 // One turn in 40 seconds: slow enough to read the chips as they pass.
 const IDLE_DEGREES_PER_SECOND = 9;
 
@@ -39,26 +40,6 @@ function collectParts(root: HTMLElement): ConstellationParts {
     nodes: Array.from(root.querySelectorAll<HTMLElement>('[data-node]')),
     labels: Array.from(root.querySelectorAll<HTMLElement>('[data-label]')),
     lines: Array.from(root.querySelectorAll<SVGLineElement>('[data-edge]')),
-  };
-}
-
-// Frames run only while the sphere is on screen and the tab is in front.
-function observeVisibility(root: HTMLElement, onChange: (visible: boolean) => void) {
-  let intersecting = typeof IntersectionObserver === 'undefined';
-  const report = () => onChange(intersecting && !document.hidden);
-  const observer =
-    typeof IntersectionObserver === 'undefined'
-      ? null
-      : new IntersectionObserver((entries) => {
-          intersecting = entries[entries.length - 1].isIntersecting;
-          report();
-        });
-  observer?.observe(root);
-  document.addEventListener('visibilitychange', report);
-  report();
-  return () => {
-    observer?.disconnect();
-    document.removeEventListener('visibilitychange', report);
   };
 }
 
@@ -118,7 +99,10 @@ export function useConstellation(rootRef: RefObject<HTMLElement | null>, graph: 
       ],
     ];
     listeners.forEach(([type, handler]) => root.addEventListener(type, handler as EventListener));
-    const stopObserving = observeVisibility(root, engine.setVisible);
+    const stopObserving = observeVisibility(root, (visible) => {
+      root.dataset.visible = String(visible);
+      engine.setVisible(visible);
+    });
 
     refresh.current = () => {
       renderer.measure();

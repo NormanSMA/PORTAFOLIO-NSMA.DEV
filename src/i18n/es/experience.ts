@@ -4,8 +4,8 @@ export const experience = {
     title: 'Educación',
     institution: 'Universidad Americana (UAM)',
     degree: 'Ingeniería en Sistemas de Información',
-    period: 'Febrero 2022 – diciembre 2026 (esperado)',
-    year: 'Quinto año',
+    period: 'Febrero 2022 – diciembre 2026',
+    year: 'Egresado · Tesis aprobada',
   },
   certifications: {
     title: 'Certificaciones',

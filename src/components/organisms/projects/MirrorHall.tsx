@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react';
+import { REDUCED_MOTION_QUERY } from '../../../config/motion';
 import { typography } from '../../../config/typography';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
+import { observeVisibility } from '../../../lib/visibility';
 import { cn } from '../../../utils/helpers';
 import { Button } from '../../atoms/Button';
 import './mirrorHall/mirrorHall.css';
@@ -32,7 +34,6 @@ export interface MirrorHallProps {
   getCardLabel?: (position: number, total: number, title: string) => string;
 }
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const POOL_DEPTH_RATIO = 1.1;
 const ARROW_DIRECTION: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
@@ -91,17 +92,14 @@ export function MirrorHall({
     rotation.refresh();
   }, [rotation, count]);
 
-  // No frames and no ripple while the ring is outside the viewport.
+  // No frames and no ripple while the ring is outside the viewport or the tab is hidden.
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries[entries.length - 1].isIntersecting;
+    if (!root) return;
+    return observeVisibility(root, (visible) => {
       root.dataset.offscreen = String(!visible);
       rotation.setVisible(visible);
     });
-    observer.observe(root);
-    return () => observer.disconnect();
   }, [rotation]);
 
   // The front card's anchor opens its link natively (a real target="_blank" link, which embedded browsers

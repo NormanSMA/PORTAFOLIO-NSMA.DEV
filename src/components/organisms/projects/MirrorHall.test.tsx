@@ -77,7 +77,7 @@ describe('MirrorHall: estructura y accesibilidad', () => {
   it('solo la tarjeta frontal es tabulable y ninguna esta oculta', () => {
     renderRing();
     expect(cards().map((card) => card.tabIndex)).toEqual([0, -1, -1, -1, -1, -1, -1]);
-    expect(cards().every((card) => card.getAttribute('aria-hidden') === 'false')).toBe(true);
+    expect(cards().every((card) => card.getAttribute('aria-hidden') !== 'true')).toBe(true);
     expect(cards()[0].getAttribute('aria-current')).toBe('true');
     expect(cards()[1].getAttribute('aria-current')).toBeNull();
   });

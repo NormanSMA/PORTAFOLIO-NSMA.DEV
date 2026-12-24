@@ -1,6 +1,6 @@
 import type { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent } from 'react';
 import { typography } from '../../../../config/typography';
-import { cn } from '../../../../utils/helpers';
+import { cn, hasKeyboardFocus } from '../../../../utils/helpers';
 import { ExternalLinkIcon } from '../../../atoms/icons';
 import type { MirrorHallItem } from '../MirrorHall';
 import { indexStep } from './ringMath';
@@ -16,15 +16,6 @@ interface RingCardProps {
 }
 
 const DEFAULT_OPEN_LABEL = '(abre en una pestaña nueva)';
-
-// Only keyboard focus brings a card forward: a mouse press may be the start of a drag.
-function hasKeyboardFocus(element: HTMLElement): boolean {
-  try {
-    return element.matches(':focus-visible');
-  } catch {
-    return true;
-  }
-}
 
 interface CardContentProps {
   item: MirrorHallItem;
@@ -79,7 +70,7 @@ export function RingCard({ item, index, count, active, ariaLabel, onSelect, onCl
       className={cn('mh-card', opensLink && 'mh-card--link')}
       style={style}
       data-ring-index={index}
-      aria-hidden={false}
+      data-active={active ? 'true' : undefined}
       aria-current={active ? 'true' : undefined}
       onClick={(event) => onClick(event, index)}
       onKeyDown={handleKeyDown}

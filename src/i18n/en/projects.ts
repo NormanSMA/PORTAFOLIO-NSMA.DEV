@@ -23,10 +23,10 @@ export const projects = {
   },
   tracore: {
     title: 'TRACORE',
-    category: 'Thesis Pilot (UAM)',
+    category: 'Capstone Thesis · UAM',
     caption: 'Management and traceability platform for Soluciones Creativas.',
     description:
-      'Web operations and traceability management platform built for Soluciones Creativas (Estelí, Nicaragua) as my capstone engineering pilot at UAM. Connects quotes, work orders, material consumption, and real costs in a single workflow: approved quotes convert into orders with zero re-typing, deduct inventory across production stages, and record every change in an immutable audit log.',
+      'Web operations and traceability management platform built for Soluciones Creativas (Estelí, Nicaragua), completed, defended, and approved as my capstone thesis at UAM. Connects quotes, work orders, material consumption, and real costs in a single workflow: approved quotes convert into orders with zero re-typing, deduct inventory across production stages, and record every change in an immutable audit log.',
     altDesktop: 'Screenshot of a TRACORE work order, with demo data',
     highlights: {
       entry: 'Zero double entry (Quote → Work Order)',

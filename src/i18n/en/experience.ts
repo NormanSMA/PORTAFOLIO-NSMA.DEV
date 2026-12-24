@@ -4,8 +4,8 @@ export const experience = {
     title: 'Education',
     institution: 'Universidad Americana (UAM)',
     degree: 'Information Systems Engineering',
-    period: 'February 2022 – December 2026 (expected)',
-    year: 'Fifth year',
+    period: 'February 2022 – December 2026',
+    year: 'Coursework completed · Thesis defended',
   },
   certifications: {
     title: 'Certifications',

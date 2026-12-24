@@ -32,7 +32,7 @@ describe('techIcons', () => {
   });
 
   it('las marcas casi negras usan el token de texto y no su hex', () => {
-    for (const id of ['nextjs', 'vercel', 'github'] as const) {
+    for (const id of ['nextjs', 'vercel', 'github', 'prisma'] as const) {
       expect(techIcons[id].color, id).toBe('rgb(var(--color-fg))');
     }
   });

@@ -29,11 +29,11 @@ export const projectDefinitions: readonly Project[] = [
     id: 'tracore',
     tier: 'featured',
     year: 2026,
-    status: 'pilot',
+    status: 'completed',
     technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma 7', 'PostgreSQL 17', 'Tailwind CSS', 'Docker'],
     highlights: ['entry', 'inventory', 'audit'],
     gallery: [{ slug: 'cotizacion' }, { slug: 'avance' }, { slug: 'costos' }, { slug: 'bitacora' }],
-    // The code belongs to the client and to the thesis: the ficha shows a label instead of the links.
+    // The code belongs to the client and to the completed thesis: the ficha shows a label instead of the links.
     privateCode: true,
     links: {},
   },

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { KeyboardEvent, MouseEvent } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { REDUCED_MOTION_QUERY } from '../../../config/motion';
 import { typography } from '../../../config/typography';
 import { useLanguage } from '../../../hooks/useLanguage';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -18,7 +19,6 @@ interface GalleryLightboxProps {
   onClose: () => void;
 }
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const MEDIA_CLASS = 'max-h-[70vh] w-auto max-w-full rounded-control bg-surface object-contain';
 const NAV_KEYS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
 

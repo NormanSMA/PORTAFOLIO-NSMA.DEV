@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { Container } from '../atoms/Container';
-import { motion } from '../../config/motion';
+import { ScrollRevealText } from '../atoms/ScrollRevealText';
 import { typography } from '../../config/typography';
 import { socialLinks } from '../../data/social';
 import { useLanguage, useMotion } from '../../hooks';
-import { gsap, ScrollTrigger } from '../../lib/gsap';
+import { gsap } from '../../lib/gsap';
+import { scrubFocus } from '../../lib/reveal';
 import { cn } from '../../utils/helpers';
 import { ContactCard } from './contact/ContactCard';
 
@@ -13,39 +14,23 @@ const channels = ['Email', 'GitHub', 'LinkedIn'].flatMap((name) =>
   socialLinks.filter((link) => link.name === name),
 );
 
-// Cards start slightly smaller; desktop gets a shorter rise and less scale so it reads calmer.
-const cardScale = { mobile: 0.96, desktop: 0.98 } as const;
-
 export function Contact() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
 
   // Reduced motion returns before hiding anything, so the content is visible from the first paint.
-  useMotion(sectionRef, ({ noReducedMotion, desktop }) => {
+  useMotion(sectionRef, ({ noReducedMotion }) => {
     const section = sectionRef.current;
     if (!noReducedMotion || !section) return;
 
-    const items = gsap.utils.toArray<HTMLElement>('[data-contact-reveal]', section);
+    const heading = section.querySelector<HTMLElement>('#contact-heading');
+    const availability = section.querySelector<HTMLElement>('[data-contact-availability]');
     const cards = gsap.utils.toArray<HTMLElement>('[data-contact-card]', section);
 
-    gsap.set(items, { opacity: 0, y: desktop ? motion.offset.reveal / 2 : motion.offset.reveal });
-    gsap.set(cards, { scale: desktop ? cardScale.desktop : cardScale.mobile });
-
-    // Batching triggers each card as it enters: stacked on mobile one by one, in a row on desktop together.
-    ScrollTrigger.batch(items, {
-      start: motion.scrollStart.reveal,
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: motion.duration.base,
-          ease: motion.ease.out.gsap,
-          stagger: motion.stagger.base,
-          clearProps: 'transform,opacity',
-          overwrite: true,
-        }),
+    scrubFocus(heading, { blur: 6, scale: 0.93, y: 20, opacity: 0.2, start: 'top 94%', end: 'top 66%' });
+    scrubFocus(availability, { blur: 3, scale: 0.97, y: 14, opacity: 0.25, start: 'top 96%', end: 'top 76%' });
+    cards.forEach((card) => {
+      scrubFocus(card, { blur: 5, scale: 0.91, y: 26, opacity: 0.22, start: 'top 98%', end: 'bottom 95%' });
     });
   });
 
@@ -56,10 +41,12 @@ export function Contact() {
           <h2 id="contact-heading" data-contact-reveal className={cn(typography.h1, 'text-fg')}>
             {t('contact.title')}
           </h2>
-          <p data-contact-reveal className={cn(typography.bodyLarge, 'text-fg-muted')}>
-            {t('contact.description')}
-          </p>
-          <p data-contact-reveal className={cn(typography.body, 'font-medium text-fg')}>
+          <ScrollRevealText
+            text={t('contact.description')}
+            end="bottom 82%"
+            className={cn(typography.bodyLarge, 'text-fg')}
+          />
+          <p data-contact-reveal data-contact-availability className={cn(typography.body, 'font-medium text-fg')}>
             {t('contact.availability')}
           </p>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { subscribeWindowScroll } from './useWindowScroll';
 
 // Near the top the bar always shows; the tolerance ignores jitter such as the mobile address bar resizing.
 const ALWAYS_VISIBLE_ABOVE = 96;
@@ -12,8 +13,7 @@ export function useHideOnScroll(enabled: boolean): boolean {
 
     let anchorY = window.scrollY;
 
-    const onScroll = () => {
-      const currentY = window.scrollY;
+    const onScroll = (currentY: number) => {
       if (currentY < ALWAYS_VISIBLE_ABOVE) {
         setIsHidden(false);
         anchorY = currentY;
@@ -26,8 +26,7 @@ export function useHideOnScroll(enabled: boolean): boolean {
       anchorY = currentY;
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return subscribeWindowScroll(onScroll);
   }, [enabled]);
 
   return enabled && isHidden;

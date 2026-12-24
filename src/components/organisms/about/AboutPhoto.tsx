@@ -20,6 +20,7 @@ export function AboutPhoto({ alt, className }: AboutPhotoProps) {
         height={2000}
         loading="lazy"
         decoding="async"
+        data-about-img
         className="block aspect-[4/5] h-auto w-full origin-bottom scale-125 object-cover"
       />
     </div>

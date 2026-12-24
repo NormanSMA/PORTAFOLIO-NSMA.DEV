@@ -70,7 +70,9 @@ function IntroLayer({ onDone }: { onDone: () => void }) {
     };
     const fractions = cornerFractions(box.w, box.h);
 
+    let landed = false;
     const render = () => {
+      if (landed) return;
       frame.setAttribute('x', String(box.x));
       frame.setAttribute('y', String(box.y));
       frame.setAttribute('width', String(box.w));
@@ -87,7 +89,7 @@ function IntroLayer({ onDone }: { onDone: () => void }) {
         corner.style.transform = `translate3d(${x - CORNER_SIZE / 2}px, ${y - CORNER_SIZE / 2}px, 0)`;
         corner.style.opacity = String(clamp((box.draw - fractions[index]) / CORNER_POP));
       });
-      veil.style.backgroundColor = `rgb(var(--color-ink) / ${box.veil.toFixed(3)})`;
+      veil.style.opacity = box.veil.toFixed(3);
     };
 
     // Read once, when the move starts, so the frame lands where the canvas is at that moment.
@@ -98,7 +100,6 @@ function IntroLayer({ onDone }: { onDone: () => void }) {
       else Object.assign(destination, { x: box.x, y: box.y, w: box.w, h: box.h });
     };
 
-    let landed = false;
     const land = () => {
       if (landed) return;
       landed = true;
@@ -144,7 +145,7 @@ function IntroLayer({ onDone }: { onDone: () => void }) {
 
   return (
     <div aria-hidden="true" className={LAYER_CLASS}>
-      <div ref={veilRef} className="absolute inset-0 bg-ink/50" />
+      <div ref={veilRef} className="absolute inset-0 bg-ink" style={{ opacity: VEIL_ALPHA }} />
       <div ref={layerRef} className="absolute inset-0">
         <svg className="absolute inset-0 size-full" focusable="false">
           <rect
