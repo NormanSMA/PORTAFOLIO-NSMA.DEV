@@ -8,7 +8,7 @@ import { useHideOnScroll } from '../../hooks/useHideOnScroll';
 import { useScrollPast } from '../../hooks/useScrollPast';
 import { scrollToSection } from '../../lib/scroll';
 import { pathForLanguage } from '../../i18n/route';
-import { cn } from '../../utils/helpers';
+import { cn, hasKeyboardFocus } from '../../utils/helpers';
 import { buttonClasses } from '../atoms/buttonStyles';
 import { Container } from '../atoms/Container';
 import { Logo } from '../atoms/Logo';
@@ -17,11 +17,6 @@ import { NavLinks } from './navbar/NavLinks';
 import { useMobileMenu } from './navbar/useMobileMenu';
 
 const SOLID_AFTER = 24;
-
-// A mouse click leaves focus on the link; only keyboard focus should pin the bar on screen.
-function hasKeyboardFocus(target: EventTarget): boolean {
-  return target instanceof Element && target.matches(':focus-visible');
-}
 
 // A real link so crawlers and visitors without JS reach the other language; with JS it switches in place.
 function LanguageSwitch() {

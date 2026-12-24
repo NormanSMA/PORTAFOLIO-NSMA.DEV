@@ -23,10 +23,10 @@ export const projects = {
   },
   tracore: {
     title: 'TRACORE',
-    category: 'Tesis PCE (UAM)',
+    category: 'Tesis PCE · UAM',
     caption: 'Plataforma de gestión y trazabilidad para Soluciones Creativas.',
     description:
-      'Plataforma web de gestión operativa y trazabilidad para Soluciones Creativas (Estelí, Nicaragua), desarrollada como piloto de culminación de estudios en la UAM. Conecta cotización, orden de trabajo, consumo de materiales y costos en un solo flujo: una cotización aprobada pasa a orden sin volver a digitar, descuenta inventario por etapa y registra cada cambio en una bitácora inmutable.',
+      'Plataforma web de gestión operativa y trazabilidad para Soluciones Creativas (Estelí, Nicaragua), culminada, defendida y aprobada como tesis de estudios en la UAM. Conecta cotización, orden de trabajo, consumo de materiales y costos en un solo flujo: una cotización aprobada pasa a orden sin volver a digitar, descuenta inventario por etapa y registra cada cambio en una bitácora inmutable.',
     altDesktop: 'Captura de una orden de trabajo de TRACORE, con datos de demostración',
     highlights: {
       entry: 'Cero doble digitación (Cotización → Orden)',

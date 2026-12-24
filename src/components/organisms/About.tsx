@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { useLanguage, useMotion } from '../../hooks';
-import { motion } from '../../config/motion';
 import { typography } from '../../config/typography';
-import { gsap, ScrollTrigger } from '../../lib/gsap';
+import { gsap } from '../../lib/gsap';
+import { revealBatch } from '../../lib/reveal';
 import { cn } from '../../utils/helpers';
-import { Container } from '../atoms';
+import { Container, ScrollRevealText } from '../atoms';
 import { AboutPhoto } from './about/AboutPhoto';
 
 export function About() {
@@ -16,20 +16,7 @@ export function About() {
     if (!noReducedMotion) return;
 
     const items = gsap.utils.toArray<HTMLElement>('[data-reveal]', scope.current);
-    gsap.set(items, { opacity: 0, y: motion.offset.reveal });
-    ScrollTrigger.batch(items, {
-      start: motion.scrollStart.reveal,
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: motion.duration.base,
-          ease: motion.ease.out.gsap,
-          stagger: motion.stagger.base,
-          overwrite: true,
-        }),
-    });
+    revealBatch(items);
   });
 
   return (
@@ -45,15 +32,9 @@ export function About() {
           </div>
 
           <div className="flex flex-col gap-6 lg:col-span-7">
-            <p data-reveal className={cn(typography.bodyLarge, 'max-w-prose text-fg-muted')}>
-              {t('about.bio.study')}
-            </p>
-            <p data-reveal className={cn(typography.bodyLarge, 'max-w-prose text-fg-muted')}>
-              {t('about.bio.work')}
-            </p>
-            <p data-reveal className={cn(typography.bodyLarge, 'max-w-prose text-fg-muted')}>
-              {t('about.bio.goals')}
-            </p>
+            <ScrollRevealText text={t('about.bio.study')} className={cn(typography.bodyLarge, 'max-w-prose text-fg')} />
+            <ScrollRevealText text={t('about.bio.work')} className={cn(typography.bodyLarge, 'max-w-prose text-fg')} />
+            <ScrollRevealText text={t('about.bio.goals')} className={cn(typography.bodyLarge, 'max-w-prose text-fg')} />
           </div>
         </div>
       </Container>

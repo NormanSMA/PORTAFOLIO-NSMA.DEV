@@ -45,10 +45,14 @@ const region = () => screen.getByRole('region', { name: 'Ficha del proyecto' });
 const enterBlock = () => region().querySelector('.ficha-enter') as HTMLElement;
 
 describe('ProjectFicha', () => {
-  it('es una region anunciada con cortesia, sin caja propia y de ancho acotado', () => {
+  it('es una region sin caja propia, de ancho acotado y con anuncio breve aria-live', () => {
     renderFicha(0);
 
-    expect(region().getAttribute('aria-live')).toBe('polite');
+    expect(region().getAttribute('aria-live')).toBeNull();
+    const live = region().querySelector('[aria-live="polite"]');
+    expect(live).not.toBeNull();
+    expect(live?.className).toContain('sr-only');
+    expect(live?.textContent).toContain('AutoFinOps-NI');
     expect(region().className).toContain('max-w-4xl');
     expect(region().className).not.toMatch(/\b(border|bg-|p-card|shadow)/);
   });
@@ -69,25 +73,17 @@ describe('ProjectFicha', () => {
 
     expect(screen.getByRole('heading', { level: 3, name: 'ClaudeHub' })).toBeTruthy();
     expect(enterBlock()).not.toBe(first);
+    expect(region().querySelector('[aria-live="polite"]')?.textContent).toContain('ClaudeHub');
   });
 
-  it('sin ancho de md no monta las copias de reserva', () => {
+  it('no monta las 9 copias ocultas de reserva ni en movil ni en escritorio', () => {
     stubWidth(false);
-    renderFicha(0);
+    const { unmount } = renderFicha(0);
     expect(region().querySelectorAll('[aria-hidden="true"][inert]')).toHaveLength(0);
-  });
+    unmount();
 
-  it('reserva la altura de la mas alta solo desde md, con copias ocultas e inertes', () => {
     stubWidth(true);
     renderFicha(0);
-
-    const copies = Array.from(region().querySelectorAll('[aria-hidden="true"][inert]'));
-    expect(copies).toHaveLength(projects.length);
-    for (const copy of copies) {
-      expect(copy.className).toContain('invisible');
-      expect(copy.className).toContain('max-md:hidden');
-    }
-    // TRACORE shows a label instead of links: every other ficha keeps its buttons in the reserved copy.
-    expect(copies.filter((copy) => copy.querySelector('a'))).toHaveLength(projects.length - 1);
+    expect(region().querySelectorAll('[aria-hidden="true"][inert]')).toHaveLength(0);
   });
 });

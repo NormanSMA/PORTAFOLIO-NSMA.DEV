@@ -1,7 +1,7 @@
 export const hero = {
   role: 'Ingeniero en Sistemas de Información',
   focus: 'Cloud, bases de datos, automatización (RPA) y sistemas web',
-  availability: 'Disponible para empleo o pasantía · Managua o remoto',
+  availability: 'Disponible para empleo · Managua o remoto',
   cta: {
     projects: 'Ver proyectos',
   },

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Language } from '../types';
 import { translations } from '../i18n/translations';
 import { languageFromPath, pathForLanguage } from '../i18n/route';
@@ -34,31 +34,35 @@ export function LanguageProvider({ children, initialLanguage }: LanguageProvider
     return () => window.removeEventListener('popstate', syncWithUrl);
   }, []);
 
-  const toggleLanguage = () => {
-    const next: Language = language === 'es' ? 'en' : 'es';
+  const languageRef = useRef(language);
+  languageRef.current = language;
+
+  const toggleLanguage = useCallback(() => {
+    const next: Language = languageRef.current === 'es' ? 'en' : 'es';
     const { search, hash } = window.location;
     window.history.pushState(null, '', `${pathForLanguage(next)}${search}${hash}`);
     setLanguage(next);
-  };
+  }, []);
 
-  const t = (key: string): string => {
-    const keys = key.split('.');
-    let value: unknown = translations[language];
+  const t = useCallback(
+    (key: string): string => {
+      const keys = key.split('.');
+      let value: unknown = translations[language];
 
-    for (const k of keys) {
-      if (value && typeof value === 'object' && k in value) {
-        value = (value as Record<string, unknown>)[k];
-      } else {
-        return key;
+      for (const k of keys) {
+        if (value && typeof value === 'object' && k in value) {
+          value = (value as Record<string, unknown>)[k];
+        } else {
+          return key;
+        }
       }
-    }
 
-    return typeof value === 'string' ? value : key;
-  };
-
-  return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
+      return typeof value === 'string' ? value : key;
+    },
+    [language],
   );
+
+  const contextValue = useMemo(() => ({ language, toggleLanguage, t }), [language, toggleLanguage, t]);
+
+  return <LanguageContext.Provider value={contextValue}>{children}</LanguageContext.Provider>;
 }

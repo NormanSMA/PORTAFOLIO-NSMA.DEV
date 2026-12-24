@@ -217,6 +217,9 @@
   inset-inline: 0;
   top: -10px;
   height: calc(var(--mh-image-h) + 16px);
+}
+
+.mh-card[data-active='true'] .mh-ripple {
   animation: mh-ripple 8s ease-in-out infinite alternate;
   animation-delay: calc(var(--mh-i) * -0.3s);
 }

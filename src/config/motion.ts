@@ -37,3 +37,5 @@ export const motion = {
     mobile: '(max-width: 1023px)',
   },
 } as const;
+
+export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';

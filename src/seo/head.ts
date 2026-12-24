@@ -71,6 +71,11 @@ export function renderJsonLd(language: Language): string {
         url: urlFor('es'),
         image: `${SITE_URL}/norman_sf-800w.webp`,
         jobTitle: translations[language].seo.jobTitle,
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Universidad Americana (UAM)',
+        },
+        knowsAbout: ['RPA', 'UiPath', 'PostgreSQL', 'TypeScript', 'React', 'Next.js', 'Docker', 'AWS'],
         sameAs: [APP_CONFIG.github, APP_CONFIG.linkedin],
       },
       {

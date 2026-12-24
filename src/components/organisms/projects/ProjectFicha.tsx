@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../hooks/useLanguage';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import type { LocalizedProject } from '../../../types';
@@ -10,44 +10,51 @@ interface ProjectFichaProps {
   activeIndex: number;
 }
 
-// From md up every project renders invisibly in the same grid cell, so the cell is as tall as the
-// tallest ficha and the page does not jump when the active project changes. On phones the tallest
-// ficha is about twice the average, so the reserve is dropped and the height is free.
-const HeightReserve = memo(function HeightReserve({ projects }: { projects: LocalizedProject[] }) {
-  // false on the server: the nine copies stay out of the prerendered HTML and mount after hydration, below the fold.
-  const isDesktop = useMediaQuery('(min-width: 768px)', false);
-  if (!isDesktop) return null;
-
-  return projects.map((project) => (
-    <div
-      key={project.id}
-      aria-hidden="true"
-      inert
-      className="pointer-events-none invisible col-start-1 row-start-1 max-md:hidden"
-    >
-      <ProjectDetails project={project} measureOnly />
-    </div>
-  ));
-});
-
 // No box of its own: the ficha is the caption of the ring above it, so it sits straight on the section.
+// On desktop (>= 768px) a lightweight high-water mark prevents vertical layout jumps without mounting 9 hidden clones.
 export function ProjectFicha({ projects, activeIndex }: ProjectFichaProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const active = projects[activeIndex] ?? projects[0];
+  const isDesktop = useMediaQuery('(min-width: 768px)', false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [minHeight, setMinHeight] = useState(0);
+  const widthRef = useRef(0);
+
+  useEffect(() => {
+    setMinHeight(0);
+  }, [language, isDesktop]);
+
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!isDesktop || !el || typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      const { height, width } = entry.contentRect;
+      if (Math.abs(width - widthRef.current) > 8) {
+        widthRef.current = width;
+        setMinHeight(Math.ceil(height));
+        return;
+      }
+      setMinHeight((prev) => (height > prev ? Math.ceil(height) : prev));
+    });
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isDesktop, active.id]);
 
   return (
     <div
       role="region"
       aria-label={t('projects.ui.detailsTitle')}
-      aria-live="polite"
       className="mx-auto w-full max-w-4xl"
+      style={isDesktop && minHeight > 0 ? { minHeight } : undefined}
     >
-      <div className="grid">
-        {/* The key restarts the entrance animation (projectFicha.css) on every project change. */}
-        <div key={active.id} className="ficha-enter col-start-1 row-start-1">
-          <ProjectDetails project={active} />
-        </div>
-        <HeightReserve projects={projects} />
+      <p className="sr-only" aria-live="polite">
+        {`${active.title} — ${active.statusLabel} (${activeIndex + 1} / ${projects.length})`}
+      </p>
+      {/* The key restarts the entrance animation (projectFicha.css) on every project change. */}
+      <div ref={contentRef} key={active.id} className="ficha-enter">
+        <ProjectDetails project={active} />
       </div>
     </div>
   );

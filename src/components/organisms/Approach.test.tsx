@@ -93,7 +93,8 @@ describe('Approach', () => {
     const { container } = renderApproach();
 
     const items = [...container.querySelectorAll<HTMLElement>('[data-reveal]')];
-    expect(items).toHaveLength(2 + 3 + 4);
+    // Uno del encabezado (el subtítulo usa ScrollRevealText), tres servicios y cuatro pasos.
+    expect(items).toHaveLength(1 + 3 + 4);
     expect(items.every((element) => element.style.opacity === '0')).toBe(true);
   });
 
@@ -114,8 +115,8 @@ describe('Approach', () => {
     const hidden = [...container.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
       (element) => element.style.opacity === '0',
     );
-    // Dos del encabezado y cuatro pasos que entran con scroll; las tarjetas se apilan sin ocultarse.
-    expect(hidden).toHaveLength(2 + 4);
+    // Uno del encabezado (el subtítulo usa ScrollRevealText) y cuatro pasos que entran con scroll; las tarjetas se apilan sin ocultarse.
+    expect(hidden).toHaveLength(1 + 4);
 
     const dims = [...container.querySelectorAll<HTMLElement>('[data-stack-dim]')];
     expect(dims.map((dim) => dim.style.opacity)).toEqual(['0', '0', '']);

@@ -1,31 +1,17 @@
 import { useRef } from 'react';
-import { motion } from '../../config/motion';
 import { typography } from '../../config/typography';
 import { useLanguage, useMotion } from '../../hooks';
 import { gsap } from '../../lib/gsap';
+import { revealGroup } from '../../lib/reveal';
 import { cn } from '../../utils/helpers';
 import { Container } from '../atoms/Container';
+import { ScrollRevealText } from '../atoms/ScrollRevealText';
 import { ProcessStrip } from './approach/ProcessStrip';
 import { progressProcess } from './approach/progressProcess';
 import { ServiceList } from './approach/ServiceList';
 import { stackServices } from './approach/stackServices';
 
 const blockLabel = cn(typography.eyebrow, 'mb-4 text-fg-muted');
-
-function revealGroup(group: HTMLElement) {
-  gsap.fromTo(
-    group.querySelectorAll('[data-reveal]'),
-    { y: motion.offset.reveal, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      duration: motion.duration.base,
-      ease: motion.ease.out.gsap,
-      stagger: motion.stagger.base,
-      scrollTrigger: { trigger: group, start: motion.scrollStart.reveal, once: true },
-    },
-  );
-}
 
 export function Approach() {
   const { t, language } = useLanguage();
@@ -64,9 +50,7 @@ export function Approach() {
           <h2 id="approach-heading" data-reveal className={cn(typography.h2, 'text-fg')}>
             {t('services.heading')}
           </h2>
-          <p data-reveal className={cn(typography.bodyLarge, 'mt-4 text-fg-muted')}>
-            {t('services.subtitle')}
-          </p>
+          <ScrollRevealText text={t('services.subtitle')} className={cn(typography.bodyLarge, 'mt-4 text-fg')} />
         </div>
 
         <div className="mt-12">

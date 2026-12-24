@@ -1,7 +1,7 @@
 export const hero = {
   role: 'Information Systems Engineer',
   focus: 'Cloud, databases, RPA automation and web systems',
-  availability: 'Available for full-time or internship · Managua or remote',
+  availability: 'Available for full-time roles · Managua or remote',
   cta: {
     projects: 'View projects',
   },

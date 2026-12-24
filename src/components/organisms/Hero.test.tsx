@@ -49,7 +49,7 @@ describe('Hero', () => {
     renderHero();
     expect(screen.getByText('Ingeniero en Sistemas de Información')).toBeTruthy();
     expect(screen.getByText('Cloud, bases de datos, automatización (RPA) y sistemas web')).toBeTruthy();
-    expect(screen.getByText('Disponible para empleo o pasantía · Managua o remoto')).toBeTruthy();
+    expect(screen.getByText('Disponible para empleo · Managua o remoto')).toBeTruthy();
   });
 
   it('no repite un resumen: solo nombre, titular, disponibilidad y el CTA', () => {
@@ -81,7 +81,7 @@ describe('Hero', () => {
   it('con movimiento, la disponibilidad y el botón entran por opacidad y siguen en el orden de tabulación', () => {
     media.matching = ['(prefers-reduced-motion: no-preference)'];
     renderHero();
-    const availability = screen.getByText('Disponible para empleo o pasantía · Managua o remoto');
+    const availability = screen.getByText('Disponible para empleo · Managua o remoto');
     const cta = screen.getByRole('link', { name: 'Ver proyectos' });
     expect(availability.style.opacity).toBe('0');
     expect(cta.style.opacity).toBe('0');
@@ -105,7 +105,7 @@ describe('Hero', () => {
   it('con reduced motion la disponibilidad y el botón se ven desde el primer pintado', () => {
     media.matching = [REDUCED];
     renderHero();
-    expect(screen.getByText('Disponible para empleo o pasantía · Managua o remoto').style.opacity).toBe('');
+    expect(screen.getByText('Disponible para empleo · Managua o remoto').style.opacity).toBe('');
     expect(screen.getByRole('link', { name: 'Ver proyectos' }).style.opacity).toBe('');
   });
 

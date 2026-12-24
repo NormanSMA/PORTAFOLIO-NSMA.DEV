@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { motion } from '../../config/motion';
+import { motion, REDUCED_MOTION_QUERY } from '../../config/motion';
 import { typography } from '../../config/typography';
 import { useLanguage, useMediaQuery, useMotion } from '../../hooks';
 import { gsap } from '../../lib/gsap';
@@ -10,7 +10,6 @@ import SplitText from '../atoms/SplitText';
 import { DesignCanvas } from './hero/DesignCanvas';
 
 const NAME = 'Norman Martínez';
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 // A slow, calm entrance. The name and the role lines are never delayed: they are what the page is for and the LCP.
 // Opacity and a small rise only, so no layout moves and the button can take focus while it is still appearing.

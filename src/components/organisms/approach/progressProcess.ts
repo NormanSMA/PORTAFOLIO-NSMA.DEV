@@ -10,7 +10,7 @@ export function progressProcess(process: HTMLElement): () => void {
   const list = process.querySelector<HTMLElement>('ol');
   const fill = process.querySelector('[data-process-fill]');
   const steps = gsap.utils.toArray<HTMLElement>('[data-process-step]', process);
-  if (!list) return () => {};
+  if (!list || !fill) return () => {};
 
   gsap.fromTo(
     fill,

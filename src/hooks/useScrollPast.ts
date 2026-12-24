@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
+import { subscribeWindowScroll } from './useWindowScroll';
 
-// Browsers fire scroll at most once per frame and React skips equal state, so no throttle is needed.
 export function useScrollPast(threshold: number): boolean {
   const [isPast, setIsPast] = useState(false);
 
   useEffect(() => {
-    const update = () => setIsPast(window.scrollY > threshold);
+    const update = (scrollY: number) => setIsPast(scrollY > threshold);
 
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    update(window.scrollY);
+    return subscribeWindowScroll(update);
   }, [threshold]);
 
   return isPast;

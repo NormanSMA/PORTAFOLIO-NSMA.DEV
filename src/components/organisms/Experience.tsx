@@ -3,7 +3,8 @@ import { useLanguage, useMotion } from '../../hooks';
 import { Container } from '../atoms';
 import { motion } from '../../config/motion';
 import { typography } from '../../config/typography';
-import { gsap, ScrollTrigger } from '../../lib/gsap';
+import { gsap } from '../../lib/gsap';
+import { revealBatch } from '../../lib/reveal';
 import { cn } from '../../utils/helpers';
 import { SideBlocks } from './experience/SideBlocks';
 import { TechStack } from './stack/TechStack';
@@ -21,25 +22,9 @@ export function Experience() {
     if (!noReducedMotion || !section) return;
 
     const items = gsap.utils.toArray<HTMLElement>('[data-reveal]', section);
-    gsap.set(items, {
-      opacity: 0,
-      y: motion.offset.reveal,
+    revealBatch(items, {
       scale: (_index: number, item: HTMLElement) => (item.dataset.reveal === 'card' ? CARD_SCALE_FROM : 1),
-    });
-    ScrollTrigger.batch(items, {
-      start: motion.scrollStart.reveal,
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: motion.duration.base,
-          ease: motion.ease.out.gsap,
-          stagger: motion.stagger.loose,
-          overwrite: true,
-          clearProps: 'opacity,transform',
-        }),
+      stagger: motion.stagger.loose,
     });
   });
 
