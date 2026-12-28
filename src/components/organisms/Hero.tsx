@@ -7,7 +7,7 @@ import { scrollToSection } from '../../lib/scroll';
 import { cn } from '../../utils/helpers';
 
 // Act 01: Monumental poster typography framing the live 3D sculpture.
-// Scrolling splits NORMAN left and MARTINEZ right with subtle skew while the 3D camera zooms through the core.
+// Scrolling drives dramatic opposing split + depth fly-through on both desktop and mobile.
 export function Hero() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
@@ -18,6 +18,7 @@ export function Hero() {
 
     const lineFirst = section.querySelector<HTMLElement>('[data-hero-line="first"]');
     const lineSecond = section.querySelector<HTMLElement>('[data-hero-line="second"]');
+    const divider = section.querySelector<HTMLElement>('[data-hero-divider]');
     const meta = section.querySelector<HTMLElement>('[data-hero-meta]');
     const topStrip = section.querySelector<HTMLElement>('[data-hero-top]');
 
@@ -28,31 +29,49 @@ export function Hero() {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=90%',
+          end: '+=100%',
           pin: true,
-          scrub: 0.55,
+          scrub: 0.45,
           invalidateOnRefresh: true,
         },
       });
 
-      tl.to(lineFirst, { xPercent: -24, skewX: -4, opacity: 0.14, ease: 'none' }, 0)
-        .to(lineSecond, { xPercent: 24, skewX: 4, opacity: 0.14, ease: 'none' }, 0);
+      tl.to(
+        lineFirst,
+        { xPercent: -34, y: -42, skewX: -8, scale: 1.08, opacity: 0.08, ease: 'none' },
+        0,
+      ).to(
+        lineSecond,
+        { xPercent: 34, y: 42, skewX: 8, scale: 1.08, opacity: 0.08, ease: 'none' },
+        0,
+      );
 
-      if (meta) tl.to(meta, { y: 28, opacity: 0, ease: 'none' }, 0);
-      if (topStrip) tl.to(topStrip, { y: -18, opacity: 0, ease: 'none' }, 0);
+      if (divider) tl.to(divider, { scaleY: 3.4, opacity: 0, ease: 'none' }, 0);
+      if (meta) tl.to(meta, { y: 44, scale: 0.96, opacity: 0, ease: 'none' }, 0);
+      if (topStrip) tl.to(topStrip, { y: -36, opacity: 0, ease: 'none' }, 0);
     } else {
-      // Mobile: smooth unpinned split so the thumb never gets trapped.
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.4,
-          },
-        })
-        .to(lineFirst, { xPercent: -15, skewX: -2, opacity: 0.35, ease: 'none' }, 0)
-        .to(lineSecond, { xPercent: 15, skewX: 2, opacity: 0.35, ease: 'none' }, 0);
+      // Mobile: unpinned scrubbed split with diagonal drift so the thumb never gets trapped.
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.35,
+        },
+      });
+
+      tl.to(
+        lineFirst,
+        { xPercent: -26, y: -24, skewX: -5, scale: 1.05, opacity: 0.2, ease: 'none' },
+        0,
+      ).to(
+        lineSecond,
+        { xPercent: 26, y: 24, skewX: 5, scale: 1.05, opacity: 0.2, ease: 'none' },
+        0,
+      );
+
+      if (divider) tl.to(divider, { scaleY: 2.6, opacity: 0, ease: 'none' }, 0);
+      if (meta) tl.to(meta, { y: 36, opacity: 0.15, ease: 'none' }, 0);
     }
   });
 
@@ -71,7 +90,7 @@ export function Hero() {
     >
       <div
         data-hero-top
-        className="mx-auto flex w-full max-w-[1600px] items-center justify-between border-b border-line/70 pb-3"
+        className="mx-auto flex w-full max-w-[1600px] items-center justify-between border-b border-line/70 pb-3 will-change-transform"
       >
         <span className={cn(typography.monoLabel, 'text-fg-muted')}>
           <span className="tabular-nums text-primary-400">01</span> / 06
@@ -97,8 +116,9 @@ export function Hero() {
             Norman
           </span>{' '}
           <span
+            data-hero-divider
             aria-hidden="true"
-            className="mx-auto block h-16 w-px bg-gradient-to-b from-transparent via-primary-400/50 to-transparent sm:h-20 lg:h-28"
+            className="mx-auto block h-16 w-px bg-gradient-to-b from-transparent via-primary-400/70 to-transparent will-change-transform sm:h-20 lg:h-28"
           />
           <span
             data-hero-line="second"
@@ -114,7 +134,7 @@ export function Hero() {
 
       <div
         data-hero-meta
-        className="mx-auto grid w-full max-w-[1600px] gap-6 border-t border-line/70 pt-5 md:grid-cols-[1.2fr_1fr_auto] md:items-end"
+        className="mx-auto grid w-full max-w-[1600px] gap-6 border-t border-line/70 pt-5 will-change-transform md:grid-cols-[1.2fr_1fr_auto] md:items-end"
       >
         <div className="flex flex-col gap-1.5">
           <p className={cn(typography.h5, 'text-fg')}>{t('hero.role')}</p>
@@ -150,7 +170,7 @@ export function Hero() {
             )}
           >
             <span>{t('hero.scrollCue')}</span>
-            <ArrowDown size={13} className="motion-safe:animate-bounce text-primary-400" />
+            <ArrowDown size={13} className="text-primary-400 motion-safe:animate-bounce" />
           </span>
         </div>
       </div>

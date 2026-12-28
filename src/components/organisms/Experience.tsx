@@ -4,6 +4,7 @@ import { typography } from '../../config/typography';
 import { skillGroups, type Skill } from '../../data/skills';
 import { techIcons } from '../../data/techIcons';
 import { useLanguage, useMotion } from '../../hooks';
+import { useVelocityMomentum } from '../../hooks/useVelocityMomentum';
 import { gsap } from '../../lib/gsap';
 import { getScrollMetrics } from '../../lib/scrollMetrics';
 import { observeVisibility } from '../../lib/visibility';
@@ -50,15 +51,16 @@ function MarqueeItem({ skill }: { skill: Skill }) {
   );
 }
 
-// Act 05: 100% dark editorial layout (ZERO cards).
-// Two opposing kinetic skill marquees accelerate and tilt with scroll velocity, followed by a hairline
-// editorial split for Education (UAM graduate + thesis approved), Certifications, and Languages.
+// Act 05: High-energy opposing kinetic skill marquees (velocity boost + skew + opposing vertical parallax)
+// and staggered hairline editorial split for Education, Certifications, and Languages.
 export function Experience() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const rowARef = useRef<HTMLDivElement>(null);
   const rowBRef = useRef<HTMLDivElement>(null);
+
+  useVelocityMomentum(sectionRef);
 
   const allSkills = useMemo(() => skillGroups.flatMap((group) => group.skills), []);
   const rowA = useMemo(() => allSkills.filter((_, idx) => idx % 2 === 0), [allSkills]);
@@ -87,8 +89,8 @@ export function Experience() {
       lastTime = now;
 
       const { velocity, direction } = getScrollMetrics();
-      const boost = Math.abs(velocity) * 14;
-      const speed = (2.1 + boost) * dt;
+      const boost = Math.abs(velocity) * 24;
+      const speed = (2.3 + boost) * dt;
       const dir = direction;
 
       offsetA -= speed * dir;
@@ -99,11 +101,11 @@ export function Experience() {
       if (offsetB >= 0) offsetB -= 50;
       if (offsetB < -50) offsetB += 50;
 
-      const targetSkew = Math.max(-6, Math.min(6, velocity * -5.5));
-      skew += (targetSkew - skew) * 0.12;
+      const targetSkew = Math.max(-9, Math.min(9, velocity * -8.5));
+      skew += (targetSkew - skew) * 0.14;
 
       rowAEl.style.transform = `translate3d(${offsetA.toFixed(3)}%, 0, 0) skewX(${skew.toFixed(2)}deg)`;
-      rowBEl.style.transform = `translate3d(${offsetB.toFixed(3)}%, 0, 0) skewX(${(-skew * 0.8).toFixed(2)}deg)`;
+      rowBEl.style.transform = `translate3d(${offsetB.toFixed(3)}%, 0, 0) skewX(${(-skew * 0.85).toFixed(2)}deg)`;
 
       rafId = requestAnimationFrame(tick);
     };
@@ -129,25 +131,118 @@ export function Experience() {
     const section = sectionRef.current;
     if (!noReducedMotion || !section) return;
 
-    const blocks = gsap.utils.toArray<HTMLElement>('[data-exp-reveal]', section);
-    if (blocks.length === 0) return;
+    const heading = section.querySelector<HTMLElement>('[data-exp-heading]');
+    const bandA = section.querySelector<HTMLElement>('[data-marquee-band="a"]');
+    const bandB = section.querySelector<HTMLElement>('[data-marquee-band="b"]');
+    const edu = section.querySelector<HTMLElement>('[data-exp-edu]');
+    const certRows = gsap.utils.toArray<HTMLElement>('[data-cert-row]', section);
+    const langBlock = section.querySelector<HTMLElement>('[data-lang-block]');
 
-    gsap.fromTo(
-      blocks,
-      { y: 18, opacity: 0.35 },
-      {
-        y: 0,
-        opacity: 1,
-        stagger: 0.08,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section.querySelector('[data-exp-grid]') ?? section,
-          start: 'top 92%',
-          end: 'top 52%',
-          scrub: 0.4,
+    if (heading) {
+      gsap.fromTo(
+        heading,
+        { y: 56, scale: 0.92, opacity: 0.15 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 90%',
+            end: 'top 46%',
+            scrub: 0.45,
+          },
         },
-      },
-    );
+      );
+    }
+
+    if (bandA && bandB && marqueeRef.current) {
+      gsap.fromTo(
+        bandA,
+        { y: -14 },
+        {
+          y: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: marqueeRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.4,
+          },
+        },
+      );
+      gsap.fromTo(
+        bandB,
+        { y: 14 },
+        {
+          y: -14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: marqueeRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.4,
+          },
+        },
+      );
+    }
+
+    if (edu) {
+      gsap.fromTo(
+        edu,
+        { x: -56, y: 30, opacity: 0.1 },
+        {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: edu,
+            start: 'top 92%',
+            end: 'top 52%',
+            scrub: 0.45,
+          },
+        },
+      );
+    }
+
+    if (certRows.length > 0) {
+      gsap.fromTo(
+        certRows,
+        { x: 52, opacity: 0.1 },
+        {
+          x: 0,
+          opacity: 1,
+          stagger: 0.1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: certRows[0],
+            start: 'top 92%',
+            end: 'top 52%',
+            scrub: 0.45,
+          },
+        },
+      );
+    }
+
+    if (langBlock) {
+      gsap.fromTo(
+        langBlock,
+        { y: 36, opacity: 0.15 },
+        {
+          y: 0,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: langBlock,
+            start: 'top 94%',
+            end: 'top 64%',
+            scrub: 0.4,
+          },
+        },
+      );
+    }
   });
 
   const certifications = [
@@ -174,18 +269,24 @@ export function Experience() {
           </span>
         </div>
 
-        <h2 id="experience-title" className={cn(typography.displaySection, 'mb-14 text-fg lg:mb-20')}>
-          {t('experience.title')}
-        </h2>
+        <div data-kinetic-block className="will-change-transform">
+          <h2
+            id="experience-title"
+            data-exp-heading
+            className={cn(typography.displaySection, 'mb-14 text-fg will-change-transform lg:mb-20')}
+          >
+            {t('experience.title')}
+          </h2>
+        </div>
       </div>
 
-      {/* Full-bleed opposing kinetic stack bands (velocity-reactive) */}
+      {/* Full-bleed opposing kinetic stack bands (velocity-reactive + vertical parallax) */}
       <div
         ref={marqueeRef}
         aria-label={t('skills.title')}
         className="mb-20 flex flex-col gap-2 border-y border-line py-6 lg:mb-28 lg:py-9"
       >
-        <div className="overflow-hidden">
+        <div data-marquee-band="a" className="overflow-hidden will-change-transform">
           <div ref={rowARef} className="flex w-max items-center will-change-transform">
             {rowA.map((skill) => (
               <MarqueeItem key={`a1-${skill.name}`} skill={skill} />
@@ -198,7 +299,7 @@ export function Experience() {
           </div>
         </div>
 
-        <div className="overflow-hidden border-t border-line/50 pt-2">
+        <div data-marquee-band="b" className="overflow-hidden border-t border-line/50 pt-2 will-change-transform">
           <div ref={rowBRef} className="flex w-max items-center will-change-transform">
             {rowB.map((skill) => (
               <MarqueeItem key={`b1-${skill.name}`} skill={skill} />
@@ -214,13 +315,11 @@ export function Experience() {
 
       {/* Asymmetric hairline editorial split: Education, Certifications & Languages (zero cards) */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div
-          data-exp-grid
-          className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-0"
-        >
+        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-0">
           <div
-            data-exp-reveal
-            className="flex flex-col gap-5 lg:border-r lg:border-line lg:pr-14"
+            data-exp-edu
+            data-kinetic-block
+            className="flex flex-col gap-5 will-change-transform lg:border-r lg:border-line lg:pr-14"
           >
             <h3 className={cn(typography.monoLabel, 'text-primary-400')}>
               {t('experience.education.title')}
@@ -241,10 +340,7 @@ export function Experience() {
             </div>
           </div>
 
-          <div
-            data-exp-reveal
-            className="flex flex-col gap-10 lg:pl-14"
-          >
+          <div className="flex flex-col gap-10 lg:pl-14">
             <div>
               <h3 className={cn(typography.monoLabel, 'mb-4 text-primary-400')}>
                 {t('experience.certifications.title')}
@@ -253,7 +349,8 @@ export function Experience() {
                 {certifications.map((cert) => (
                   <li
                     key={cert.name}
-                    className="flex flex-wrap items-baseline justify-between gap-2 border-t border-line py-3.5"
+                    data-cert-row
+                    className="flex flex-wrap items-baseline justify-between gap-2 border-t border-line py-3.5 will-change-transform"
                   >
                     <span className={cn(typography.body, 'text-fg')}>{cert.name}</span>
                     {cert.issuer && (
@@ -266,7 +363,7 @@ export function Experience() {
               </ul>
             </div>
 
-            <div>
+            <div data-lang-block className="will-change-transform">
               <h3 className={cn(typography.monoLabel, 'mb-4 text-primary-400')}>
                 {t('experience.languages.title')}
               </h3>

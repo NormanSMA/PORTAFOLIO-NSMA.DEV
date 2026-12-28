@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { typography } from '../../config/typography';
 import { getServices } from '../../data/services';
 import { useLanguage, useMotion } from '../../hooks';
+import { useVelocityMomentum } from '../../hooks/useVelocityMomentum';
 import { gsap } from '../../lib/gsap';
 import { cn } from '../../utils/helpers';
 import { ScrollRevealText } from '../atoms';
@@ -9,41 +10,79 @@ import { ScrollRevealText } from '../atoms';
 const PROCESS_KEYS = ['discovery', 'strategy', 'build', 'optimize'] as const;
 const pad = (value: number) => String(value).padStart(2, '0');
 
-// Act 04: 100% dark editorial layout (ZERO cards).
-// Monumental hairline service rows illuminate on scroll, followed by a 01-04 process timeline drawn by scroll.
+// Act 04: 100% dark editorial layout (ZERO cards) with bold kinetic row sweeps,
+// cobalt beam process line, and velocity momentum on foreground blocks.
 export function Approach() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const services = getServices(t);
 
+  useVelocityMomentum(sectionRef);
+
   useMotion(sectionRef, ({ noReducedMotion, desktop }) => {
     const section = sectionRef.current;
     if (!noReducedMotion || !section) return;
 
+    const heading = section.querySelector<HTMLElement>('[data-approach-heading]');
+    const subtitleWrap = section.querySelector<HTMLElement>('[data-approach-subtitle]');
+
+    if (heading) {
+      gsap.fromTo(
+        heading,
+        { x: -52, scale: 0.92, opacity: 0.15 },
+        {
+          x: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 90%',
+            end: 'top 46%',
+            scrub: 0.45,
+          },
+        },
+      );
+    }
+
+    if (subtitleWrap) {
+      gsap.fromTo(
+        subtitleWrap,
+        { x: 44, opacity: 0.15 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 90%',
+            end: 'top 48%',
+            scrub: 0.45,
+          },
+        },
+      );
+    }
+
     const rows = gsap.utils.toArray<HTMLElement>('[data-service-row]', section);
     rows.forEach((row) => {
       const line = row.querySelector<HTMLElement>('[data-row-line]');
+      const index = row.querySelector<HTMLElement>('[data-row-index]');
       const title = row.querySelector<HTMLElement>('[data-row-title]');
       const desc = row.querySelector<HTMLElement>('[data-row-desc]');
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: row,
-          start: 'top 86%',
-          end: 'top 44%',
+          start: 'top 90%',
+          end: 'top 48%',
           scrub: 0.45,
         },
       });
 
-      if (line) {
-        tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
-      }
-      if (title) {
-        tl.fromTo(title, { x: -16, opacity: 0.35 }, { x: 0, opacity: 1, ease: 'none' }, 0);
-      }
-      if (desc) {
-        tl.fromTo(desc, { opacity: 0.25 }, { opacity: 1, ease: 'none' }, 0.15);
-      }
+      if (line) tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
+      if (index) tl.fromTo(index, { x: -28, scale: 0.65, opacity: 0.1 }, { x: 0, scale: 1, opacity: 1, ease: 'none' }, 0);
+      if (title) tl.fromTo(title, { x: -64, skewX: -4, opacity: 0.18 }, { x: 0, skewX: 0, opacity: 1, ease: 'none' }, 0);
+      if (desc) tl.fromTo(desc, { x: 48, y: 24, opacity: 0.1 }, { x: 0, y: 0, opacity: 1, ease: 'none' }, 0.12);
     });
 
     const processWrap = section.querySelector<HTMLElement>('[data-process-wrap]');
@@ -60,8 +99,8 @@ export function Approach() {
             ease: 'none',
             scrollTrigger: {
               trigger: processWrap,
-              start: 'top 82%',
-              end: 'bottom 60%',
+              start: 'top 86%',
+              end: 'bottom 68%',
               scrub: 0.45,
             },
           },
@@ -75,8 +114,8 @@ export function Approach() {
             ease: 'none',
             scrollTrigger: {
               trigger: processWrap,
-              start: 'top 82%',
-              end: 'bottom 60%',
+              start: 'top 86%',
+              end: 'bottom 70%',
               scrub: 0.45,
             },
           },
@@ -87,16 +126,17 @@ export function Approach() {
     if (steps.length > 0) {
       gsap.fromTo(
         steps,
-        { opacity: 0.24, y: 18 },
+        { y: 54, scale: 0.88, opacity: 0.12 },
         {
-          opacity: 1,
           y: 0,
-          stagger: 0.12,
+          scale: 1,
+          opacity: 1,
+          stagger: 0.14,
           ease: 'none',
           scrollTrigger: {
             trigger: processWrap ?? steps[0],
-            start: 'top 84%',
-            end: 'bottom 58%',
+            start: 'top 88%',
+            end: 'bottom 72%',
             scrub: 0.45,
           },
         },
@@ -109,7 +149,7 @@ export function Approach() {
       ref={sectionRef}
       id="approach"
       aria-labelledby="approach-title"
-      className="relative px-4 py-24 sm:px-6 lg:px-10 lg:py-36"
+      className="relative overflow-x-clip px-4 py-24 sm:px-6 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-12 flex items-center justify-between border-b border-line/70 pb-3 lg:mb-16">
@@ -122,16 +162,24 @@ export function Approach() {
         </div>
 
         <div className="mb-16 grid gap-6 lg:mb-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <h2 id="approach-title" className={cn(typography.displaySection, 'text-fg')}>
-            {t('services.heading')}
-          </h2>
-          <ScrollRevealText
-            text={t('services.subtitle')}
-            dimOpacity={0.22}
-            start="top 88%"
-            end="top 58%"
-            className={cn(typography.bodyLarge, 'max-w-md text-fg-muted lg:justify-self-end')}
-          />
+          <div data-kinetic-block className="will-change-transform">
+            <h2
+              id="approach-title"
+              data-approach-heading
+              className={cn(typography.displaySection, 'text-fg will-change-transform')}
+            >
+              {t('services.heading')}
+            </h2>
+          </div>
+          <div data-approach-subtitle className="will-change-transform lg:justify-self-end">
+            <ScrollRevealText
+              text={t('services.subtitle')}
+              dimOpacity={0.22}
+              start="top 88%"
+              end="top 58%"
+              className={cn(typography.bodyLarge, 'max-w-md text-fg-muted')}
+            />
+          </div>
         </div>
 
         {/* Services: 3 monumental full-width hairline rows (zero cards) */}
@@ -143,14 +191,18 @@ export function Approach() {
             <article
               key={service.id}
               data-service-row
-              className="group relative grid gap-5 border-t border-line py-9 sm:py-12 lg:grid-cols-[5rem_1.15fr_1fr] lg:items-baseline lg:gap-8 lg:py-14"
+              data-kinetic-block
+              className="group relative grid gap-5 border-t border-line py-9 will-change-transform sm:py-12 lg:grid-cols-[5rem_1.15fr_1fr] lg:items-baseline lg:gap-8 lg:py-14"
             >
               <div
                 data-row-line
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 -top-px h-[2px] origin-left bg-gradient-to-r from-primary-500 via-primary-400 to-transparent will-change-transform"
               />
-              <span className={cn(typography.monoLabel, 'tabular-nums text-primary-400')}>
+              <span
+                data-row-index
+                className={cn(typography.monoLabel, 'inline-block tabular-nums text-primary-400 will-change-transform')}
+              >
                 {pad(index + 1)}
               </span>
               <h4

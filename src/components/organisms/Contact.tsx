@@ -4,14 +4,18 @@ import { APP_CONFIG } from '../../config/constants';
 import { typography } from '../../config/typography';
 import { socialLinks } from '../../data/social';
 import { useLanguage, useMotion } from '../../hooks';
+import { useVelocityMomentum } from '../../hooks/useVelocityMomentum';
 import { gsap } from '../../lib/gsap';
 import { cn } from '../../utils/helpers';
 import { ScrollRevealText } from '../atoms';
 
-// Act 06: Monumental poster close over the converging cobalt 3D portal with full-width hairline channel rows.
+// Act 06: Dramatic converging poster headline, email CTA pop, and sweeping hairline channel rows
+// configured to settle cleanly at opacity: 1 at the bottom of the page.
 export function Contact() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
+
+  useVelocityMomentum(sectionRef);
 
   useMotion(sectionRef, ({ noReducedMotion }) => {
     const section = sectionRef.current;
@@ -19,20 +23,72 @@ export function Contact() {
 
     const line1 = section.querySelector<HTMLElement>('[data-contact-line="1"]');
     const line2 = section.querySelector<HTMLElement>('[data-contact-line="2"]');
+    const emailWrap = section.querySelector<HTMLElement>('[data-contact-email]');
+    const rows = gsap.utils.toArray<HTMLElement>('[data-contact-row]', section);
 
     if (line1 && line2) {
       gsap
         .timeline({
           scrollTrigger: {
             trigger: section,
-            start: 'top 85%',
-            end: 'center 55%',
+            start: 'top 92%',
+            end: 'top 42%',
             scrub: 0.45,
           },
         })
-        .fromTo(line1, { xPercent: -6, opacity: 0.25 }, { xPercent: 0, opacity: 1, ease: 'none' }, 0)
-        .fromTo(line2, { xPercent: 6, opacity: 0.25 }, { xPercent: 0, opacity: 1, ease: 'none' }, 0);
+        .fromTo(
+          line1,
+          { xPercent: -26, skewX: -6, opacity: 0.15 },
+          { xPercent: 0, skewX: 0, opacity: 1, ease: 'none' },
+          0,
+        )
+        .fromTo(
+          line2,
+          { xPercent: 26, skewX: 6, opacity: 0.15 },
+          { xPercent: 0, skewX: 0, opacity: 1, ease: 'none' },
+          0,
+        );
     }
+
+    if (emailWrap) {
+      gsap.fromTo(
+        emailWrap,
+        { y: 44, scale: 0.92, opacity: 0.15 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: emailWrap,
+            start: 'top 94%',
+            end: 'top 60%',
+            scrub: 0.4,
+          },
+        },
+      );
+    }
+
+    rows.forEach((row) => {
+      const line = row.querySelector<HTMLElement>('[data-contact-row-line]');
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 96%',
+          end: 'bottom 95%',
+          scrub: 0.4,
+        },
+      });
+      tl.fromTo(
+        row,
+        { x: -40, y: 32, opacity: 0.15 },
+        { x: 0, y: 0, opacity: 1, ease: 'none' },
+        0,
+      );
+      if (line) {
+        tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
+      }
+    });
   });
 
   const channelLabel = (name: string) => {
@@ -59,48 +115,52 @@ export function Contact() {
           </span>
         </div>
 
-        <h2
-          id="contact-title"
-          className="mb-10 flex flex-col gap-1 sm:gap-2 lg:mb-14"
-        >
-          <span
-            data-contact-line="1"
-            className={cn(typography.poster, 'block text-fg will-change-transform')}
+        <div data-kinetic-block className="will-change-transform">
+          <h2
+            id="contact-title"
+            className="mb-10 flex flex-col gap-1 sm:gap-2 lg:mb-14"
           >
-            {t('contact.ctaLine1')}
-          </span>
-          <span
-            data-contact-line="2"
-            className={cn(
-              typography.poster,
-              'block self-end text-right text-primary-400 will-change-transform',
-            )}
-          >
-            {t('contact.ctaLine2')}
-          </span>
-        </h2>
+            <span
+              data-contact-line="1"
+              className={cn(typography.poster, 'block text-fg will-change-transform')}
+            >
+              {t('contact.ctaLine1')}
+            </span>
+            <span
+              data-contact-line="2"
+              className={cn(
+                typography.poster,
+                'block self-end text-right text-primary-400 will-change-transform',
+              )}
+            >
+              {t('contact.ctaLine2')}
+            </span>
+          </h2>
+        </div>
 
         <div className="mb-14 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-end md:justify-between">
           <ScrollRevealText
             text={t('contact.description')}
             dimOpacity={0.2}
-            start="top 90%"
-            end="bottom 70%"
+            start="top 94%"
+            end="bottom 78%"
             className={cn(typography.bodyLarge, 'max-w-md text-fg-muted')}
           />
 
-          <a
-            href={`mailto:${APP_CONFIG.email}`}
-            data-cursor="open"
-            className="group inline-flex min-h-target w-fit items-center gap-3 border-b-2 border-primary-500 pb-1 font-display text-[clamp(1.15rem,2.4vw,2rem)] font-medium tracking-[-0.02em] text-fg transition-colors duration-fast ease-out pointer-fine:hover:border-primary-300 pointer-fine:hover:text-primary-300"
-          >
-            <span className="break-all">{APP_CONFIG.email}</span>
-            <ArrowUpRight
-              size={22}
-              aria-hidden="true"
-              className="shrink-0 text-primary-400 transition-transform duration-fast ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </a>
+          <div data-contact-email className="will-change-transform">
+            <a
+              href={`mailto:${APP_CONFIG.email}`}
+              data-cursor="open"
+              className="group inline-flex min-h-target w-fit items-center gap-3 border-b-2 border-primary-500 pb-1 font-display text-[clamp(1.15rem,2.4vw,2rem)] font-medium tracking-[-0.02em] text-fg transition-colors duration-fast ease-out pointer-fine:hover:border-primary-300 pointer-fine:hover:text-primary-300"
+            >
+              <span className="break-all">{APP_CONFIG.email}</span>
+              <ArrowUpRight
+                size={22}
+                aria-hidden="true"
+                className="shrink-0 text-primary-400 transition-transform duration-fast ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+          </div>
         </div>
 
         <ul
@@ -110,7 +170,16 @@ export function Contact() {
           {socialLinks.map((social, index) => {
             const isExternal = social.url.startsWith('http');
             return (
-              <li key={social.name} className="border-t border-line">
+              <li
+                key={social.name}
+                data-contact-row
+                className="relative border-t border-line will-change-transform"
+              >
+                <div
+                  data-contact-row-line
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 -top-px h-[2px] origin-left bg-gradient-to-r from-primary-500 via-primary-400 to-transparent will-change-transform"
+                />
                 <a
                   href={social.url}
                   data-cursor="open"
