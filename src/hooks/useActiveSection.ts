@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { setActiveSectionId } from '../lib/scrollMetrics';
 
 // A thin band at the middle of the viewport: the section crossing it is the one being read.
 const READING_BAND = '-45% 0px -50% 0px';
@@ -19,7 +20,10 @@ export function useActiveSection(ids: readonly string[]): string {
           else crossing.delete(target.id);
         }
         const current = ids.filter((id) => crossing.has(id)).pop();
-        if (current) setActiveId(current);
+        if (current) {
+          setActiveId(current);
+          setActiveSectionId(current);
+        }
       },
       { rootMargin: READING_BAND },
     );

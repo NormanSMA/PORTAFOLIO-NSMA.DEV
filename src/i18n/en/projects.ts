@@ -199,5 +199,9 @@ export const projects = {
     detailsTitle: 'Project details',
     featured: 'Featured',
     technologies: 'Technologies',
+    viewCase: 'View case',
+    nextProject: 'Next project',
+    scrollHint: 'Scroll to explore · Click to open case',
+    swipeHint: 'Swipe to explore',
   },
 } as const;

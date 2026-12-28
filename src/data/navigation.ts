@@ -3,8 +3,8 @@ export const navItems = [
   { id: 'home', labelKey: 'nav.home' },
   { id: 'about', labelKey: 'nav.about' },
   { id: 'projects', labelKey: 'nav.projects' },
-  { id: 'experience', labelKey: 'nav.experience' },
   { id: 'approach', labelKey: 'nav.approach' },
+  { id: 'experience', labelKey: 'nav.experience' },
   { id: 'contact', labelKey: 'nav.contact' },
 ] as const;
 

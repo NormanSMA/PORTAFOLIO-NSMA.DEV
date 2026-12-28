@@ -1,21 +1,21 @@
 export const process = {
-  title: 'Work process',
+  title: 'Process',
   steps: {
     discovery: {
-      title: 'Discovery & rules',
-      description: 'I map the current workflow, spot data or time bottlenecks, and define rules and timelines before building.',
+      title: 'Discovery',
+      description: 'Map the current workflow, spot bottlenecks, and define rules before building.',
     },
     strategy: {
-      title: 'Data & architecture design',
-      description: 'I model the database, select the right stack (web, cloud, or RPA), and structure how data will flow.',
+      title: 'Architecture',
+      description: 'Model the data and choose the right stack (web, cloud, or RPA) for each integration.',
     },
     build: {
-      title: 'Build & validation',
-      description: 'I build iteratively under Scrum, handle edge cases, and validate against acceptance test cases.',
+      title: 'Build',
+      description: 'Iterate under Scrum with acceptance testing and explicit error handling.',
     },
     optimize: {
-      title: 'Deployment & traceability',
-      description: 'I deploy to production with domain, SSL, or Docker containers, leaving clear audit logs, metrics, and documentation.',
+      title: 'Deployment',
+      description: 'Ship with domain, SSL, or Docker leaving audit logs, metrics, and docs.',
     },
   },
 } as const;

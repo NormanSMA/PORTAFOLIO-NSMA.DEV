@@ -1,7 +1,8 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { Navbar, Hero } from './components/organisms';
-import { PageIntro } from './components/organisms/PageIntro';
+import { SculptureCanvas } from './components/organisms/sculpture/SculptureCanvas';
+import { KineticCursor } from './components/molecules/KineticCursor';
 import { ScrollToTop } from './components/molecules';
 import { useLanguage, useLenis } from './hooks';
 import { ScrollTrigger } from './lib/gsap';
@@ -9,15 +10,15 @@ import type { Language } from './types';
 
 const loadAbout = () => import('./components/organisms/About').then((m) => ({ default: m.About }));
 const loadProjects = () => import('./components/organisms/Projects').then((m) => ({ default: m.Projects }));
-const loadExperience = () => import('./components/organisms/Experience').then((m) => ({ default: m.Experience }));
 const loadApproach = () => import('./components/organisms/Approach').then((m) => ({ default: m.Approach }));
+const loadExperience = () => import('./components/organisms/Experience').then((m) => ({ default: m.Experience }));
 const loadContact = () => import('./components/organisms/Contact').then((m) => ({ default: m.Contact }));
 const loadFooter = () => import('./components/organisms/Footer').then((m) => ({ default: m.Footer }));
 
 const About = lazy(loadAbout);
 const Projects = lazy(loadProjects);
-const Experience = lazy(loadExperience);
 const Approach = lazy(loadApproach);
+const Experience = lazy(loadExperience);
 const Contact = lazy(loadContact);
 const Footer = lazy(loadFooter);
 
@@ -66,8 +67,7 @@ function useIdleAfterLoad(): boolean {
 
 const REFRESH_DEBOUNCE_MS = 250;
 
-// Images, fonts, the project ficha and a viewport change all alter the page height after the
-// triggers measured it, which leaves every later reveal offset until the next refresh.
+// Images, fonts and viewport changes alter page height after triggers measured it.
 function useRefreshOnHeightChange() {
   useEffect(() => {
     const main = document.getElementById('main');
@@ -110,15 +110,16 @@ function App({ initialLanguage }: AppProps) {
   useRefreshOnHeightChange();
   const isIdle = useIdleAfterLoad();
 
+  // One Suspense boundary per section: each hydrates over prerendered HTML as soon as its chunk arrives.
   return (
     <LanguageProvider initialLanguage={initialLanguage}>
-      <div className="min-h-screen">
-        <PageIntro />
+      <div className="relative z-0 min-h-screen">
+        <SculptureCanvas />
+        <KineticCursor />
         <SkipLink />
         <Navbar />
-        <main id="main" tabIndex={-1} className="outline-none">
+        <main id="main" tabIndex={-1} className="relative z-10 outline-none">
           <Hero />
-          {/* One boundary per section: each hydrates as soon as its own chunk arrives, over the prerendered HTML. */}
           <Suspense fallback={<div className="min-h-svh" aria-hidden="true" />}>
             <About />
           </Suspense>
@@ -126,10 +127,10 @@ function App({ initialLanguage }: AppProps) {
             <Projects />
           </Suspense>
           <Suspense fallback={null}>
-            <Experience />
+            <Approach />
           </Suspense>
           <Suspense fallback={null}>
-            <Approach />
+            <Experience />
           </Suspense>
           <Suspense fallback={null}>
             <Contact />

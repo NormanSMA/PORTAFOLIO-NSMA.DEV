@@ -21,7 +21,19 @@ const meta = 'font-body font-medium text-[length:var(--text-caption)] leading-[v
 const numeral =
   'font-display font-bold tabular-nums text-[length:var(--text-numeral)] leading-[var(--leading-display)] tracking-[var(--tracking-tight)]';
 
+const poster =
+  'font-display text-[clamp(3.15rem,11.2vw,9.75rem)] font-bold leading-[0.88] tracking-[-0.055em] uppercase';
+const displaySection =
+  'font-display text-[clamp(2.25rem,6.5vw,5.25rem)] font-semibold leading-[0.94] tracking-[-0.04em]';
+const editorialRow =
+  'font-display text-[clamp(1.4rem,3.1vw,2.65rem)] font-semibold leading-[1.08] tracking-[-0.03em]';
+const monoLabel = 'font-mono text-[11px] uppercase tracking-[0.18em]';
+
 export const typography = {
+  poster,
+  displaySection,
+  editorialRow,
+  monoLabel,
   display,
   h1,
   h2,

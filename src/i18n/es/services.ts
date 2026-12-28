@@ -1,17 +1,20 @@
 export const services = {
-  heading: 'Qué hago y cómo trabajo',
+  heading: 'Qué hago',
   title: 'Servicios',
-  subtitle: 'Trabajo por proyecto, desde los requisitos hasta el sistema publicado.',
+  subtitle: 'De los requisitos al sistema en producción.',
   automation: {
     title: 'Automatización RPA y datos',
-    description: 'Automatizo tareas repetitivas, lectura de PDFs y validaciones de negocio con UiPath (REFramework). Estructuro bases de datos en PostgreSQL, SQL Server y MySQL, y armo reportes claros en Excel o Metabase.',
+    description:
+      'Bots en UiPath (REFramework) para lectura de PDFs y validaciones, sobre PostgreSQL, SQL Server o MySQL con reportes en Excel y Metabase.',
   },
   systems: {
-    title: 'Sistemas de gestión y aplicaciones web',
-    description: 'Construyo plataformas internas (cotizaciones, órdenes, inventario y bitácoras de auditoría) y sitios corporativos bilingües con Astro, React, Next.js y Laravel, cuidando el rendimiento y el SEO.',
+    title: 'Sistemas y aplicaciones web',
+    description:
+      'Plataformas internas (cotizaciones, órdenes, inventario, auditoría) y sitios bilingües con React, Next.js, Astro y Laravel.',
   },
   cloud: {
-    title: 'Cloud, contenedores y administración',
-    description: 'Levanto entornos con Docker Compose y publico en AWS (Lightsail, S3) y Vercel. Configuro dominios, DNS y certificados SSL, y doy seguimiento y soporte técnico después del lanzamiento.',
+    title: 'Cloud, contenedores y operación',
+    description:
+      'Entornos Docker Compose, despliegue en AWS (Lightsail, S3) y Vercel, dominios, DNS, SSL y soporte continuo.',
   },
 } as const;

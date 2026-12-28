@@ -83,6 +83,7 @@ export default defineConfig(({ isSsrBuild }) => ({
               const mod = id.split('node_modules/').pop() || '';
               if (/^(react|react-dom|scheduler)\//.test(mod)) return 'vendor';
               if (/^(gsap|@gsap)\//.test(mod)) return 'ui';
+              if (/^ogl(\/|$)/.test(mod)) return 'webgl';
             },
           },
         },

@@ -2,7 +2,6 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { startIntroIfAllowed } from './lib/intro'
 import { installTrustedTypesPolicy } from './lib/trustedTypes'
 
 // Tells CSS that scripts did run: without this mark, index.css reveals the animated content after a few seconds.
@@ -14,8 +13,6 @@ window.addEventListener(
   () => requestAnimationFrame(() => (document.documentElement.dataset.smoothScroll = '')),
   { once: true },
 )
-// Decides before React renders whether the page opens with the frame intro.
-startIntroIfAllowed()
 
 const container = document.getElementById('root')!
 const app = (

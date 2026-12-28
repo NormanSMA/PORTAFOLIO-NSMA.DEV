@@ -43,28 +43,29 @@
 :root {
   color-scheme: dark;
 
-  --color-ink: 10 10 15;
-  --color-surface: 26 26 36;
-  --color-surface-raised: 32 32 44;
-  --color-fg: 255 255 255;
-  --color-fg-muted: 180 180 184;
-  --color-fg-subtle: 138 138 148;
+  --color-ink: 5 5 8;
+  --color-surface: 11 14 22;
+  --color-surface-raised: 16 21 33;
+  --color-fg: 244 246 251;
+  --color-fg-muted: 158 167 186;
+  --color-fg-subtle: 104 114 136;
 
-  /* Solid borders: an alpha border changes contrast with whatever sits underneath it. */
-  --color-line: 42 42 52;
-  --color-line-strong: 58 58 68;
-  --color-line-control: 114 114 124;
+  /* Solid architectural hairline borders. */
+  --color-line: 30 36 50;
+  --color-line-strong: 48 58 80;
+  --color-line-control: 92 104 130;
 
-  --color-primary-50: 245 245 255;
-  --color-primary-100: 235 235 255;
-  --color-primary-200: 212 212 255;
-  --color-primary-300: 184 184 255;
-  --color-primary-400: 156 156 255;
-  --color-primary-500: 99 102 241;
-  --color-primary-600: 79 70 229;
-  --color-primary-700: 67 56 202;
-  --color-primary-800: 55 48 163;
-  --color-primary-900: 49 46 129;
+  /* Electric cobalt blue replaces indigo/purple everywhere. */
+  --color-primary-50: 239 246 255;
+  --color-primary-100: 219 234 254;
+  --color-primary-200: 191 219 254;
+  --color-primary-300: 147 197 253;
+  --color-primary-400: 96 165 250;
+  --color-primary-500: 59 130 246;
+  --color-primary-600: 37 99 235;
+  --color-primary-700: 29 78 216;
+  --color-primary-800: 30 64 175;
+  --color-primary-900: 30 58 138;
 
   --color-secondary-50: 239 246 255;
   --color-secondary-100: 219 234 254;

@@ -199,5 +199,9 @@ export const projects = {
     detailsTitle: 'Ficha del proyecto',
     featured: 'Destacado',
     technologies: 'Tecnologías',
+    viewCase: 'Ver caso',
+    nextProject: 'Siguiente proyecto',
+    scrollHint: 'Scroll para recorrer · Clic para abrir caso',
+    swipeHint: 'Desliza para explorar',
   },
 } as const;

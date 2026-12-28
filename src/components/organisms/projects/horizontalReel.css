@@ -1,0 +1,12 @@
+.hr-track-mobile {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hr-track-mobile::-webkit-scrollbar {
+  display: none;
+}
+
+.hr-slide-desktop {
+  will-change: transform;
+}

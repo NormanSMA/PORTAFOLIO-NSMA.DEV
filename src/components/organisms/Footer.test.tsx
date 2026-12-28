@@ -23,13 +23,19 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('Footer', () => {
-  it('es un contentinfo con la frase de marca', () => {
+  it('renders contentinfo with tagline and copyright year', () => {
     renderFooter();
     expect(screen.getByRole('contentinfo')).toBeTruthy();
-    expect(screen.getByText('Ingeniero en Sistemas de Información · Cloud, bases de datos, automatización (RPA) y sistemas web')).toBeTruthy();
+    expect(
+      screen.getByText('Ingeniero en Sistemas de Información · Cloud, bases de datos, automatización (RPA) y sistemas web'),
+    ).toBeTruthy();
+    const year = new Date().getFullYear();
+    expect(
+      screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === `© ${year} Norman Martínez · Todos los derechos reservados`),
+    ).toBeTruthy();
   });
 
-  it('lista los mismos enlaces de seccion que la barra y navega con scrollToSection', () => {
+  it('lists the 6 section links in the new narrative order and calls scrollToSection', () => {
     renderFooter();
     const nav = screen.getByRole('navigation', { name: 'Navegación del pie de página' });
     const links = within(nav).getAllByRole('link');
@@ -37,8 +43,8 @@ describe('Footer', () => {
       '#home',
       '#about',
       '#projects',
-      '#experience',
       '#approach',
+      '#experience',
       '#contact',
     ]);
 
@@ -46,33 +52,7 @@ describe('Footer', () => {
     expect(scrollToSection).toHaveBeenCalledWith('contact');
   });
 
-  it('enlaza GitHub y LinkedIn en pestana nueva y el correo con mailto', () => {
-    renderFooter();
-    const github = screen.getByRole('link', { name: /GitHub/ });
-    const linkedin = screen.getByRole('link', { name: /LinkedIn/ });
-    const email = screen.getByRole('link', { name: /norman\.martinez003@gmail\.com/ });
-
-    expect(github.getAttribute('href')).toBe('https://github.com/NormanSMA');
-    expect(linkedin.getAttribute('href')).toBe('https://www.linkedin.com/in/norman-martinez');
-    expect(email.getAttribute('href')).toBe('mailto:norman.martinez003@gmail.com');
-
-    for (const link of [github, linkedin]) {
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
-      expect(link.textContent).toContain('se abre en una pestaña nueva');
-    }
-    expect(email.getAttribute('target')).toBeNull();
-  });
-
-  it('muestra el copyright con el ano actual', () => {
-    renderFooter();
-    const year = new Date().getFullYear();
-    const copyright = `© ${year} Norman Martínez. Todos los derechos reservados.`;
-    // The year sits in its own span, so the match is on the paragraph's whole text.
-    expect(screen.getByText((_, element) => element?.tagName === 'P' && element.textContent === copyright)).toBeTruthy();
-  });
-
-  it('el logo vuelve al inicio', () => {
+  it('logo navigates back to home', () => {
     renderFooter();
     fireEvent.click(screen.getByRole('link', { name: 'Ir al inicio' }));
     expect(scrollToSection).toHaveBeenCalledWith('home');

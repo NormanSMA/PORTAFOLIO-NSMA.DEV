@@ -11,4 +11,7 @@ export const nav = {
   menuAria: 'Abrir menú',
   closeMenuAria: 'Cerrar menú',
   menuTitle: 'Menú',
+  menu: 'Menú',
+  closeMenu: 'Cerrar',
+  chapterLabel: 'Capítulo',
 } as const;
