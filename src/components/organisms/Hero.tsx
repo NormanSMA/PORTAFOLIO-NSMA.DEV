@@ -20,7 +20,6 @@ export function Hero() {
     const lineSecond = section.querySelector<HTMLElement>('[data-hero-line="second"]');
     const divider = section.querySelector<HTMLElement>('[data-hero-divider]');
     const meta = section.querySelector<HTMLElement>('[data-hero-meta]');
-    const topStrip = section.querySelector<HTMLElement>('[data-hero-top]');
 
     if (!lineFirst || !lineSecond) return;
 
@@ -48,7 +47,6 @@ export function Hero() {
 
       if (divider) tl.to(divider, { scaleY: 3.4, opacity: 0, ease: 'none' }, 0);
       if (meta) tl.to(meta, { y: 44, scale: 0.96, opacity: 0, ease: 'none' }, 0);
-      if (topStrip) tl.to(topStrip, { y: -36, opacity: 0, ease: 'none' }, 0);
     } else {
       // Mobile: unpinned scrubbed split with diagonal drift so the thumb never gets trapped.
       const tl = gsap.timeline({
@@ -86,23 +84,8 @@ export function Hero() {
       id="home"
       aria-label="Norman Martínez"
       data-cursor="scroll"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip px-4 pb-8 pt-20 sm:px-6 lg:px-10 lg:pb-10 lg:pt-24"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-10 lg:pb-10 lg:pt-28"
     >
-      <div
-        data-hero-top
-        className="mx-auto flex w-full max-w-[1600px] items-center justify-between border-b border-line/70 pb-3 will-change-transform"
-      >
-        <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-          <span className="tabular-nums text-primary-400">01</span> / 06
-        </span>
-        <span className={cn(typography.monoLabel, 'hidden text-fg-muted sm:inline')}>
-          nsma.dev
-        </span>
-        <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-          {t('hero.location')}
-        </span>
-      </div>
-
       {/* Poster typography stays opacity: 1 at first paint for instant LCP. */}
       <div className="mx-auto my-auto flex w-full max-w-[1600px] flex-col justify-center py-8 lg:py-4">
         <h1 className="flex flex-col gap-3 sm:gap-5 lg:gap-6">

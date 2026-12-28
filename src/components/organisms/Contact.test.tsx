@@ -41,14 +41,15 @@ describe('Contact', () => {
     expect(heading.textContent).toContain(es.ctaLine2);
   });
 
-  it('shows availability and direct email link', () => {
+  it('shows availability and direct email link without redundant 06 eyebrow', () => {
     renderContact();
     expect(screen.getByText(es.description)).toBeTruthy();
     expect(screen.getByText(es.availability)).toBeTruthy();
+    expect(screen.queryByText(/06\s*\//)).toBeNull();
     expect(screen.getAllByRole('link', { name: /norman\.martinez003@gmail\.com/i }).length).toBeGreaterThan(0);
   });
 
-  it('lists GitHub, LinkedIn, and Email hairline channel rows with safe external attributes', () => {
+  it('lists GitHub, LinkedIn, and Email hairline channel rows with safe external attributes and no numeric prefixes', () => {
     renderContact();
     const list = screen.getByRole('list', { name: es.channels.label });
     const links = within(list).getAllByRole('link');
@@ -57,6 +58,9 @@ describe('Contact', () => {
       'https://www.linkedin.com/in/norman-martinez',
       'mailto:norman.martinez003@gmail.com',
     ]);
+    expect(within(list).queryByText('01')).toBeNull();
+    expect(within(list).queryByText('02')).toBeNull();
+    expect(within(list).queryByText('03')).toBeNull();
     for (const ext of links.slice(0, 2)) {
       expect(ext.getAttribute('target')).toBe('_blank');
       expect(ext.getAttribute('rel')).toBe('noopener noreferrer');

@@ -29,6 +29,7 @@ describe('Experience', () => {
     const section = container.querySelector('section#experience');
     expect(section?.getAttribute('aria-labelledby')).toBe('experience-title');
     expect(screen.getByRole('heading', { level: 2, name: 'Formación y stack' })).toBeTruthy();
+    expect(screen.queryByText(/05\s*\//)).toBeNull();
 
     for (const group of skillGroups) {
       for (const skill of group.skills) {

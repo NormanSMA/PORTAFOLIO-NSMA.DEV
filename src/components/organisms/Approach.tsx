@@ -29,8 +29,11 @@ export function Approach() {
     if (heading) {
       gsap.fromTo(
         heading,
-        { x: -52, scale: 0.92, opacity: 0.15 },
+        desktop
+          ? { x: -52, scale: 0.92, opacity: 0.15 }
+          : { y: 38, x: 0, scale: 0.96, opacity: 0.18 },
         {
+          y: 0,
           x: 0,
           scale: 1,
           opacity: 1,
@@ -48,9 +51,13 @@ export function Approach() {
     if (subtitleWrap) {
       gsap.fromTo(
         subtitleWrap,
-        { x: 44, opacity: 0.15 },
+        desktop
+          ? { x: 44, opacity: 0.15 }
+          : { y: 32, x: 0, scale: 0.97, opacity: 0.18 },
         {
+          y: 0,
           x: 0,
+          scale: 1,
           opacity: 1,
           ease: 'none',
           scrollTrigger: {
@@ -66,7 +73,6 @@ export function Approach() {
     const rows = gsap.utils.toArray<HTMLElement>('[data-service-row]', section);
     rows.forEach((row) => {
       const line = row.querySelector<HTMLElement>('[data-row-line]');
-      const index = row.querySelector<HTMLElement>('[data-row-index]');
       const title = row.querySelector<HTMLElement>('[data-row-title]');
       const desc = row.querySelector<HTMLElement>('[data-row-desc]');
 
@@ -80,9 +86,30 @@ export function Approach() {
       });
 
       if (line) tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
-      if (index) tl.fromTo(index, { x: -28, scale: 0.65, opacity: 0.1 }, { x: 0, scale: 1, opacity: 1, ease: 'none' }, 0);
-      if (title) tl.fromTo(title, { x: -64, skewX: -4, opacity: 0.18 }, { x: 0, skewX: 0, opacity: 1, ease: 'none' }, 0);
-      if (desc) tl.fromTo(desc, { x: 48, y: 24, opacity: 0.1 }, { x: 0, y: 0, opacity: 1, ease: 'none' }, 0.12);
+      if (title) {
+        tl.fromTo(
+          title,
+          desktop
+            ? { x: -64, skewX: -4, opacity: 0.18 }
+            : { y: 38, x: 0, scale: 0.96, opacity: 0.18 },
+          desktop
+            ? { x: 0, skewX: 0, opacity: 1, ease: 'none' }
+            : { y: 0, x: 0, scale: 1, opacity: 1, ease: 'none' },
+          0,
+        );
+      }
+      if (desc) {
+        tl.fromTo(
+          desc,
+          desktop
+            ? { x: 48, y: 24, opacity: 0.1 }
+            : { y: 30, x: 0, scale: 0.98, opacity: 0.16 },
+          desktop
+            ? { x: 0, y: 0, opacity: 1, ease: 'none' }
+            : { y: 0, x: 0, scale: 1, opacity: 1, ease: 'none' },
+          0.12,
+        );
+      }
     });
 
     const processWrap = section.querySelector<HTMLElement>('[data-process-wrap]');
@@ -152,15 +179,6 @@ export function Approach() {
       className="relative overflow-x-clip px-4 py-24 sm:px-6 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-12 flex items-center justify-between border-b border-line/70 pb-3 lg:mb-16">
-          <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-            <span className="tabular-nums text-primary-400">04</span> / {t('services.heading')}
-          </span>
-          <span className={cn(typography.monoLabel, 'hidden text-fg-subtle sm:inline')}>
-            {t('services.title')} · {t('process.title')}
-          </span>
-        </div>
-
         <div className="mb-16 grid gap-6 lg:mb-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div data-kinetic-block className="will-change-transform">
             <h2
@@ -187,24 +205,18 @@ export function Approach() {
           <h3 id="approach-services-label" className="sr-only">
             {t('services.title')}
           </h3>
-          {services.map((service, index) => (
+          {services.map((service) => (
             <article
               key={service.id}
               data-service-row
               data-kinetic-block
-              className="group relative grid gap-5 border-t border-line py-9 will-change-transform sm:py-12 lg:grid-cols-[5rem_1.15fr_1fr] lg:items-baseline lg:gap-8 lg:py-14"
+              className="group relative grid gap-5 border-t border-line py-9 will-change-transform sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:items-baseline lg:gap-8 lg:py-14"
             >
               <div
                 data-row-line
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 -top-px h-[2px] origin-left bg-gradient-to-r from-primary-500 via-primary-400 to-transparent will-change-transform"
               />
-              <span
-                data-row-index
-                className={cn(typography.monoLabel, 'inline-block tabular-nums text-primary-400 will-change-transform')}
-              >
-                {pad(index + 1)}
-              </span>
               <h4
                 data-row-title
                 className={cn(
@@ -226,13 +238,10 @@ export function Approach() {
 
         {/* Process 01-04: horizontal scroll-drawn cobalt line on desktop, vertical on mobile */}
         <div className="mt-24 lg:mt-32">
-          <div className="mb-10 flex items-center justify-between lg:mb-12">
+          <div className="mb-10 lg:mb-12">
             <h3 className={cn(typography.monoLabel, 'text-fg-muted')}>
               {t('process.title')}
             </h3>
-            <span className={cn(typography.monoLabel, 'tabular-nums text-fg-subtle')}>
-              01 — 04
-            </span>
           </div>
 
           <div

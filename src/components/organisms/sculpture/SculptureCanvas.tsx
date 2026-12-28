@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { REDUCED_MOTION_QUERY } from '../../../config/motion';
 import type { SculptureEngine } from './sculptureEngine';
 
-// Fixed atmospheric 3D WebGL backdrop behind all acts. Lazy-loads OGL only on motion-allowed clients.
+// Fixed full-viewport pixel-matrix backdrop behind all acts. Lazy-loads OGL only on motion-allowed clients.
 export function SculptureCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [webglReady, setWebglReady] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -17,6 +18,7 @@ export function SculptureCanvas() {
     import('./sculptureEngine').then(({ createSculptureEngine }) => {
       if (cancelled) return;
       engine = createSculptureEngine(canvas);
+      if (engine) setWebglReady(true);
     });
 
     return () => {
@@ -30,11 +32,13 @@ export function SculptureCanvas() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
+      {/* Static CSS cobalt dot-matrix fallback for SSR, prefers-reduced-motion, and non-WebGL clients. */}
       <div
-        className="absolute inset-0 opacity-70"
+        className={`absolute inset-0 transition-opacity duration-500 ${webglReady ? 'opacity-0' : 'opacity-100'}`}
         style={{
-          background:
-            'radial-gradient(46% 42% at 50% 42%, rgb(37 99 235 / 0.16), transparent 72%)',
+          backgroundImage:
+            'radial-gradient(rgb(59 130 246 / 0.24) 1.5px, transparent 1.5px), radial-gradient(50% 44% at 50% 42%, rgb(37 99 235 / 0.14), transparent 72%)',
+          backgroundSize: '12px 12px, 100% 100%',
         }}
       />
       <canvas ref={canvasRef} className="block h-full w-full" />

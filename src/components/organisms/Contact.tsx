@@ -17,7 +17,7 @@ export function Contact() {
 
   useVelocityMomentum(sectionRef);
 
-  useMotion(sectionRef, ({ noReducedMotion }) => {
+  useMotion(sectionRef, ({ noReducedMotion, desktop }) => {
     const section = sectionRef.current;
     if (!noReducedMotion || !section) return;
 
@@ -38,14 +38,22 @@ export function Contact() {
         })
         .fromTo(
           line1,
-          { xPercent: -26, skewX: -6, opacity: 0.15 },
-          { xPercent: 0, skewX: 0, opacity: 1, ease: 'none' },
+          desktop
+            ? { xPercent: -26, skewX: -6, opacity: 0.15 }
+            : { xPercent: -8, y: 24, opacity: 0.2 },
+          desktop
+            ? { xPercent: 0, skewX: 0, opacity: 1, ease: 'none' }
+            : { xPercent: 0, y: 0, opacity: 1, ease: 'none' },
           0,
         )
         .fromTo(
           line2,
-          { xPercent: 26, skewX: 6, opacity: 0.15 },
-          { xPercent: 0, skewX: 0, opacity: 1, ease: 'none' },
+          desktop
+            ? { xPercent: 26, skewX: 6, opacity: 0.15 }
+            : { xPercent: 8, y: 24, opacity: 0.2 },
+          desktop
+            ? { xPercent: 0, skewX: 0, opacity: 1, ease: 'none' }
+            : { xPercent: 0, y: 0, opacity: 1, ease: 'none' },
           0,
         );
     }
@@ -53,7 +61,9 @@ export function Contact() {
     if (emailWrap) {
       gsap.fromTo(
         emailWrap,
-        { y: 44, scale: 0.92, opacity: 0.15 },
+        desktop
+          ? { y: 44, scale: 0.92, opacity: 0.15 }
+          : { y: 34, scale: 0.96, opacity: 0.18 },
         {
           y: 0,
           scale: 1,
@@ -81,8 +91,10 @@ export function Contact() {
       });
       tl.fromTo(
         row,
-        { x: -40, y: 32, opacity: 0.15 },
-        { x: 0, y: 0, opacity: 1, ease: 'none' },
+        desktop
+          ? { x: -40, y: 32, opacity: 0.15 }
+          : { y: 34, x: 0, scale: 0.97, opacity: 0.18 },
+        { x: 0, y: 0, scale: 1, opacity: 1, ease: 'none' },
         0,
       );
       if (line) {
@@ -106,15 +118,6 @@ export function Contact() {
       className="relative overflow-x-clip px-4 pb-20 pt-24 sm:px-6 lg:px-10 lg:pb-28 lg:pt-36"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-12 flex items-center justify-between border-b border-line/70 pb-3 lg:mb-16">
-          <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-            <span className="tabular-nums text-primary-400">06</span> / {t('nav.contact')}
-          </span>
-          <span className={cn(typography.monoLabel, 'text-primary-300')}>
-            {t('contact.availability')}
-          </span>
-        </div>
-
         <div data-kinetic-block className="will-change-transform">
           <h2
             id="contact-title"
@@ -139,13 +142,22 @@ export function Contact() {
         </div>
 
         <div className="mb-14 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-end md:justify-between">
-          <ScrollRevealText
-            text={t('contact.description')}
-            dimOpacity={0.2}
-            start="top 94%"
-            end="bottom 78%"
-            className={cn(typography.bodyLarge, 'max-w-md text-fg-muted')}
-          />
+          <div className="flex flex-col gap-4">
+            <ScrollRevealText
+              text={t('contact.description')}
+              dimOpacity={0.2}
+              start="top 94%"
+              end="bottom 78%"
+              className={cn(typography.bodyLarge, 'max-w-md text-fg-muted')}
+            />
+            <p className={cn(typography.monoLabel, 'inline-flex items-center gap-2.5 text-primary-300')}>
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 shrink-0 rounded-pill bg-primary-400 ring-4 ring-primary-500/20"
+              />
+              <span>{t('contact.availability')}</span>
+            </p>
+          </div>
 
           <div data-contact-email className="will-change-transform">
             <a
@@ -167,7 +179,7 @@ export function Contact() {
           aria-label={t('contact.channels.label')}
           className="border-b border-line"
         >
-          {socialLinks.map((social, index) => {
+          {socialLinks.map((social) => {
             const isExternal = social.url.startsWith('http');
             return (
               <li
@@ -188,9 +200,6 @@ export function Contact() {
                   className="group flex min-h-target items-center justify-between gap-4 py-6 pr-16 transition-colors duration-fast ease-out sm:py-7 pointer-fine:hover:bg-primary-600/10"
                 >
                   <span className="flex min-w-0 items-baseline gap-4 sm:gap-8">
-                    <span className={cn(typography.monoLabel, 'tabular-nums text-primary-400')}>
-                      0{index + 1}
-                    </span>
                     <span className="font-display text-2xl font-medium tracking-[-0.02em] text-fg transition-transform duration-fast ease-out group-hover:translate-x-2 sm:text-3xl">
                       {channelLabel(social.name)}
                     </span>

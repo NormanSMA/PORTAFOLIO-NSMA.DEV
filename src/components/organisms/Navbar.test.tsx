@@ -37,9 +37,11 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('Navbar: editorial header & fullscreen curtain menu', () => {
-  it('renders logo, language switch, and menu toggle button', () => {
+  it('renders logo, clean active section label, language switch, and menu toggle button', () => {
     renderNavbar('es');
     expect(screen.getByRole('link', { name: 'Ir al inicio' })).toBeTruthy();
+    const chapter = screen.getByLabelText('Capítulo');
+    expect(chapter.textContent?.trim()).toBe('Inicio');
     expect(screen.getByRole('button', { name: /EN, cambiar idioma/ })).toBeTruthy();
     const menuBtn = screen.getByRole('button', { name: 'Abrir menú' });
     expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
@@ -63,8 +65,16 @@ describe('Navbar: editorial header & fullscreen curtain menu', () => {
       '#experience',
       '#contact',
     ]);
+    expect(links.map((l) => l.textContent?.trim())).toEqual([
+      'Inicio',
+      'Sobre mí',
+      'Proyectos',
+      'Qué hago',
+      'Formación',
+      'Contacto',
+    ]);
 
-    fireEvent.click(within(nav).getByRole('link', { name: /Proyectos/ }));
+    fireEvent.click(within(nav).getByRole('link', { name: 'Proyectos' }));
     expect(scrollToSection).toHaveBeenCalledWith('projects');
     expect(dialog.hidden).toBe(true);
 

@@ -27,6 +27,8 @@ describe('Projects: HorizontalReel & ProjectCaseStudy', () => {
 
     expect(screen.getAllByText('AutoFinOps-NI').length).toBeGreaterThan(0);
     expect(screen.getAllByText('TRACORE').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/03\s*\/\s*Proyectos/i)).toBeNull();
+    expect(screen.getAllByText('09').length).toBeGreaterThan(0);
 
     // Open AutoFinOps-NI case study.
     fireEvent.click(screen.getAllByRole('button', { name: /Ver caso: AutoFinOps-NI/i })[0]);

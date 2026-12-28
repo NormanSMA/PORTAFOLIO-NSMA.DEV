@@ -37,6 +37,8 @@ describe('Hero', () => {
     expect(h1.textContent?.replace(/\s+/g, ' ').trim()).toBe('Norman Martínez');
     expect(screen.getByText('Ingeniero en Sistemas de Información')).toBeTruthy();
     expect(screen.getByText('Disponible para empleo · Managua o remoto')).toBeTruthy();
+    expect(container.querySelector('[data-hero-top]')).toBeNull();
+    expect(screen.queryByText(/01\s*\/\s*06/)).toBeNull();
   });
 
   it('CTA navigates smoothly to #projects', () => {

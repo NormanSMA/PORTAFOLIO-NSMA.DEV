@@ -30,7 +30,12 @@ describe('Approach', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Qué hago' })).toBeTruthy();
 
     expect(container.querySelectorAll('[data-service-row]')).toHaveLength(3);
+    expect(container.querySelectorAll('[data-row-index]')).toHaveLength(0);
     expect(container.querySelectorAll('[data-process-step]')).toHaveLength(4);
+    expect(screen.queryByText(/04\s*\//)).toBeNull();
+    expect(screen.queryByText('01 — 04')).toBeNull();
+    expect(screen.getByText('01')).toBeTruthy();
+    expect(screen.getByText('04')).toBeTruthy();
     expect(screen.getByText('Automatización RPA y datos')).toBeTruthy();
     expect(screen.getByText('Sistemas y aplicaciones web')).toBeTruthy();
     expect(screen.getByText('Cloud, contenedores y operación')).toBeTruthy();

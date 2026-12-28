@@ -18,7 +18,7 @@ export function About() {
 
   useVelocityMomentum(sectionRef);
 
-  useMotion(sectionRef, ({ noReducedMotion }) => {
+  useMotion(sectionRef, ({ noReducedMotion, desktop }) => {
     const section = sectionRef.current;
     if (!noReducedMotion || !section) return;
 
@@ -32,7 +32,9 @@ export function About() {
     if (heading) {
       gsap.fromTo(
         heading,
-        { y: 64, x: -24, scale: 0.92, opacity: 0.15 },
+        desktop
+          ? { y: 64, x: -24, scale: 0.92, opacity: 0.15 }
+          : { y: 44, x: 0, scale: 0.94, opacity: 0.15 },
         {
           y: 0,
           x: 0,
@@ -152,15 +154,6 @@ export function About() {
       className="relative overflow-x-clip px-4 py-24 sm:px-6 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-12 flex items-center justify-between border-b border-line/70 pb-3 lg:mb-16">
-          <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-            <span className="tabular-nums text-primary-400">02</span> / {t('about.title')}
-          </span>
-          <span className={cn(typography.monoLabel, 'hidden text-fg-subtle sm:inline')}>
-            UAM · TRACORE
-          </span>
-        </div>
-
         <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:gap-16 xl:gap-24">
           <figure className="mx-auto w-full max-w-md lg:sticky lg:top-28 lg:mx-0 lg:max-w-none">
             <div data-kinetic-block className="will-change-transform">

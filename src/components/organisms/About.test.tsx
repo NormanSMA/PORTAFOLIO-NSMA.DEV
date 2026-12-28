@@ -35,6 +35,8 @@ describe('About', () => {
 
     expect(section?.getAttribute('aria-labelledby')).toBe('about-title');
     expect(heading.id).toBe('about-title');
+    expect(screen.queryByText(/02\s*\//)).toBeNull();
+    expect(screen.queryByText('UAM · TRACORE')).toBeNull();
   });
 
   it('renders sticky portrait with lazy loading, intrinsic ratio, and srcset', () => {

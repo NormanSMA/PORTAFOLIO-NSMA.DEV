@@ -127,7 +127,7 @@ export function Experience() {
     };
   }, []);
 
-  useMotion(sectionRef, ({ noReducedMotion }) => {
+  useMotion(sectionRef, ({ noReducedMotion, desktop }) => {
     const section = sectionRef.current;
     if (!noReducedMotion || !section) return;
 
@@ -141,7 +141,9 @@ export function Experience() {
     if (heading) {
       gsap.fromTo(
         heading,
-        { y: 56, scale: 0.92, opacity: 0.15 },
+        desktop
+          ? { y: 56, scale: 0.92, opacity: 0.15 }
+          : { y: 38, scale: 0.96, opacity: 0.18 },
         {
           y: 0,
           scale: 1,
@@ -191,10 +193,13 @@ export function Experience() {
     if (edu) {
       gsap.fromTo(
         edu,
-        { x: -56, y: 30, opacity: 0.1 },
+        desktop
+          ? { x: -56, y: 30, opacity: 0.1 }
+          : { y: 38, x: 0, scale: 0.96, opacity: 0.18 },
         {
           x: 0,
           y: 0,
+          scale: 1,
           opacity: 1,
           ease: 'none',
           scrollTrigger: {
@@ -210,9 +215,13 @@ export function Experience() {
     if (certRows.length > 0) {
       gsap.fromTo(
         certRows,
-        { x: 52, opacity: 0.1 },
+        desktop
+          ? { x: 52, opacity: 0.1 }
+          : { y: 34, x: 0, scale: 0.97, opacity: 0.18 },
         {
           x: 0,
+          y: 0,
+          scale: 1,
           opacity: 1,
           stagger: 0.1,
           ease: 'none',
@@ -260,15 +269,6 @@ export function Experience() {
       className="relative overflow-x-clip py-24 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="mb-12 flex items-center justify-between border-b border-line/70 pb-3 lg:mb-16">
-          <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-            <span className="tabular-nums text-primary-400">05</span> / {t('nav.experience')}
-          </span>
-          <span className={cn(typography.monoLabel, 'hidden text-fg-subtle sm:inline')}>
-            {t('skills.title')} · {t('experience.education.title')}
-          </span>
-        </div>
-
         <div data-kinetic-block className="will-change-transform">
           <h2
             id="experience-title"

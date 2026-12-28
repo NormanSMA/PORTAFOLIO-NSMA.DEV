@@ -233,18 +233,13 @@ export function HorizontalReel({ projects, onOpenProject }: HorizontalReelProps)
       >
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-2.5">
           <div className="flex items-end justify-between gap-6 border-b border-line/70 pb-2.5">
-            <div className="flex flex-col gap-1">
-              <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-                <span className="tabular-nums text-primary-400">03</span> / {t('projects.title')}
-              </span>
-              <h2
-                id="projects-title-desktop"
-                data-projects-heading
-                className="font-display text-[clamp(2rem,4.6vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-fg will-change-transform"
-              >
-                {t('projects.title')}
-              </h2>
-            </div>
+            <h2
+              id="projects-title-desktop"
+              data-projects-heading
+              className="font-display text-[clamp(2rem,4.6vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-fg will-change-transform"
+            >
+              {t('projects.title')}
+            </h2>
 
             <div className="flex flex-col items-end gap-1">
               <p className="font-display text-2xl font-semibold tabular-nums tracking-[-0.03em] text-fg xl:text-3xl">
@@ -409,14 +404,9 @@ export function HorizontalReel({ projects, onOpenProject }: HorizontalReelProps)
           data-projects-mobile-head
           className="mb-8 flex items-end justify-between gap-4 border-b border-line/70 pb-4 will-change-transform"
         >
-          <div className="flex flex-col gap-2">
-            <span className={cn(typography.monoLabel, 'text-fg-muted')}>
-              <span className="tabular-nums text-primary-400">03</span> / {t('projects.title')}
-            </span>
-            <h2 id="projects-title-mobile" className={cn(typography.displaySection, 'text-fg')}>
-              {t('projects.title')}
-            </h2>
-          </div>
+          <h2 id="projects-title-mobile" className={cn(typography.displaySection, 'text-fg')}>
+            {t('projects.title')}
+          </h2>
           <p className="font-display text-lg font-semibold tabular-nums text-fg">
             <span className="text-primary-400">{pad(activeIndex + 1)}</span>
             <span className="mx-1 text-fg-subtle">/</span>

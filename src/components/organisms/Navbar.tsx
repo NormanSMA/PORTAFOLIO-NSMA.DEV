@@ -12,7 +12,6 @@ import { Logo } from '../atoms/Logo';
 import { SectionLink } from '../atoms/SectionLink';
 
 const MENU_ID = 'site-curtain-menu';
-const pad = (value: number) => String(value).padStart(2, '0');
 
 export function Navbar() {
   const { language, t, toggleLanguage } = useLanguage();
@@ -84,12 +83,10 @@ export function Navbar() {
               aria-label={t('nav.chapterLabel')}
               className={cn(
                 typography.monoLabel,
-                'hidden items-center gap-2 truncate text-fg-muted sm:flex',
+                'hidden truncate text-fg sm:block',
               )}
             >
-              <span className="tabular-nums text-primary-400">{pad(activeIndex + 1)}</span>
-              <span aria-hidden="true" className="text-fg-subtle">/</span>
-              <span className="text-fg">{activeLabel}</span>
+              {activeLabel}
             </p>
           </div>
 
@@ -142,7 +139,7 @@ export function Navbar() {
       >
         <nav aria-label={t('nav.ariaLabel')} className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center">
           <ul className="border-b border-line">
-            {navItems.map(({ id, labelKey }, index) => {
+            {navItems.map(({ id, labelKey }) => {
               const isActive = id === activeId;
               return (
                 <li key={id} className="border-t border-line">
@@ -152,18 +149,13 @@ export function Navbar() {
                     onNavigate={closeMenu}
                     className="group flex min-h-target items-baseline justify-between gap-4 py-3.5 transition-colors duration-fast ease-out sm:py-5"
                   >
-                    <span className="flex items-baseline gap-4 sm:gap-8">
-                      <span className={cn(typography.monoLabel, 'tabular-nums text-primary-400')}>
-                        {pad(index + 1)}
-                      </span>
-                      <span
-                        className={cn(
-                          'font-display text-[clamp(2rem,6vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] transition-transform duration-fast ease-out group-hover:translate-x-3',
-                          isActive ? 'text-primary-400' : 'text-fg group-hover:text-primary-300',
-                        )}
-                      >
-                        {t(labelKey)}
-                      </span>
+                    <span
+                      className={cn(
+                        'font-display text-[clamp(2rem,6vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] transition-transform duration-fast ease-out group-hover:translate-x-3',
+                        isActive ? 'text-primary-400' : 'text-fg group-hover:text-primary-300',
+                      )}
+                    >
+                      {t(labelKey)}
                     </span>
                     <ArrowUpRight
                       size={28}
